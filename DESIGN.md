@@ -12,15 +12,15 @@ captions. Spacing: `p-3`/`p-4` page padding, `gap-2`/`gap-3` component gaps.
 
 ## Motion inventory
 
-| Change | Tool |
-| --- | --- |
-| Row / button press | native `active:` state (`active:bg-muted`, `active:opacity-60`) |
-| Filter chip selection | `transition-colors` between muted and primary |
-| Done switch | thumb `transition-transform`, track `transition-colors` |
-| Slider drag | native thumb/range placement, thumb `transition duration-150` |
-| Page push/pop | the navigation stack's native transition |
-| Count, step, priority, stats text | discrete swap (a number changing is not animated) |
-| Remove confirmation | the system alert dialog |
+| Change                            | Tool                                                            |
+| --------------------------------- | --------------------------------------------------------------- |
+| Row / button press                | native `active:` state (`active:bg-muted`, `active:opacity-60`) |
+| Filter chip selection             | `transition-colors` between muted and primary                   |
+| Done switch                       | thumb `transition-transform`, track `transition-colors`         |
+| Slider drag                       | native thumb/range placement, thumb `transition duration-150`   |
+| Page push/pop                     | the navigation stack's native transition                        |
+| Count, step, priority, stats text | discrete swap (a number changing is not animated)               |
+| Remove confirmation               | the system alert dialog                                         |
 
 ## Targets
 

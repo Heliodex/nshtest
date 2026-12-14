@@ -13,24 +13,12 @@ export function CounterPage() {
 				<Text class="text-5xl font-semibold text-foreground">{`Count: ${count()}`}</Text>
 				<View class="w-full flex-row items-center gap-3 rounded-(--radius) border border-border p-3">
 					<Text class="text-foreground">Step</Text>
-					<PickerSlider
-						value={step}
-						min={1}
-						max={10}
-						label="Step"
-						onChange={(value) => step.set(value)}
-					/>
+					<PickerSlider value={step} min={1} max={10} label="Step" onChange={value => step.set(value)} />
 				</View>
 				<Text class="text-muted-foreground">{`Step: ${step()}`}</Text>
 				<View class="flex-row gap-2">
-					<GhostButton
-						label="Minus"
-						onPress={() => count.update((c) => c - step())}
-					/>
-					<PrimaryButton
-						label="Tap"
-						onPress={() => count.update((c) => c + step())}
-					/>
+					<GhostButton label="Minus" onPress={() => count.update(c => c - step())} />
+					<PrimaryButton label="Tap" onPress={() => count.update(c => c + step())} />
 					<GhostButton label="Reset" onPress={() => count.set(0)} />
 				</View>
 			</View>

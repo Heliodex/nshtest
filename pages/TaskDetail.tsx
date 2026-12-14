@@ -28,7 +28,7 @@ export function TaskDetail(props: { id: number }) {
 				<DoneSwitch
 					checked={() => task()?.done ?? false}
 					label="Done"
-					onChange={(checked) => setTaskDone(props.id, checked)}
+					onChange={checked => setTaskDone(props.id, checked)}
 				/>
 				<View class="gap-2">
 					<Text class="text-foreground">{`Priority: ${task()?.priority ?? 3}`}</Text>
@@ -37,11 +37,9 @@ export function TaskDetail(props: { id: number }) {
 						min={1}
 						max={5}
 						label="Priority"
-						onChange={(value) => setTaskPriority(props.id, value)}
+						onChange={value => setTaskPriority(props.id, value)}
 					/>
-					<Text class="text-xs text-muted-foreground">
-						1 is someday, 5 is today.
-					</Text>
+					<Text class="text-xs text-muted-foreground">1 is someday, 5 is today.</Text>
 				</View>
 				<Button
 					onPress={confirmRemove}

@@ -48,7 +48,7 @@ test("a task's switch, priority slider and removal work", async () => {
 	await app.press("role:button[All]")
 	await app.waitUntil(() => app.texts().includes("Write the first page"))
 	// Removal asks first, and only Remove removes.
-	app.onDialog((dialog) => {
+	app.onDialog(dialog => {
 		expect(dialog.title).toBe("Remove this task?")
 		return "Remove"
 	})
@@ -67,7 +67,7 @@ test("the counter adds its slider's step", async () => {
 	await app.waitFor("Count: 1")
 	await app.drag("label:Step", { x: 120, y: 0 })
 	await app.waitUntil(() => !app.texts().includes("Step: 1"))
-	const stepText = app.texts().find((text) => text.startsWith("Step: "))
+	const stepText = app.texts().find(text => text.startsWith("Step: "))
 	const step = Number(stepText?.slice("Step: ".length))
 	expect(step > 1).toBe(true)
 	await app.press("role:button[Tap]")

@@ -11,7 +11,7 @@ function App() {
 	return (
 		<View class="flex-1 bg-background">
 			<NavStack state={nav} class="flex-1">
-				{(route) => {
+				{route => {
 					switch (route.name) {
 						case "tasks":
 							return <TaskList />

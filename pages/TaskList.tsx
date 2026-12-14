@@ -3,14 +3,7 @@ import { List, signal, Text, View } from "nsh"
 import { Button, Input, NavPage } from "nsh/base"
 import { Header } from "../components/Header"
 import { nav } from "../nav"
-import {
-	addTask,
-	clearDone,
-	doneCount,
-	openCount,
-	TaskFilter,
-	visibleTasks,
-} from "../store"
+import { addTask, clearDone, doneCount, openCount, TaskFilter, visibleTasks } from "../store"
 import { FilterChip, GhostButton, PrimaryButton, Stat } from "../ui"
 
 export function TaskList() {
@@ -27,10 +20,7 @@ export function TaskList() {
 				<View class="flex-row gap-2 rounded-(--radius) border border-border p-3">
 					<Stat value={openCount} label="open" />
 					<Stat value={doneCount} label="done" />
-					<Stat
-						value={() => openCount() + doneCount()}
-						label="total"
-					/>
+					<Stat value={() => openCount() + doneCount()} label="total" />
 				</View>
 				<View class="flex-row items-center gap-2">
 					<Input
@@ -41,11 +31,7 @@ export function TaskList() {
 						testID="new-task"
 						class="flex-1 rounded-(--radius) border border-input px-3 py-2 text-foreground"
 					/>
-					<PrimaryButton
-						label="Add"
-						disabled={() => !draft().trim()}
-						onPress={submit}
-					/>
+					<PrimaryButton label="Add" disabled={() => !draft().trim()} onPress={submit} />
 				</View>
 				<Input
 					value={query()}
@@ -55,57 +41,33 @@ export function TaskList() {
 					class="rounded-(--radius) border border-input px-3 py-2 text-foreground"
 				/>
 				<View class="flex-row items-center gap-2">
-					<FilterChip
-						label="All"
-						selected={() => filter() === "all"}
-						onPress={() => filter.set("all")}
-					/>
-					<FilterChip
-						label="Open"
-						selected={() => filter() === "open"}
-						onPress={() => filter.set("open")}
-					/>
-					<FilterChip
-						label="Done"
-						selected={() => filter() === "done"}
-						onPress={() => filter.set("done")}
-					/>
+					<FilterChip label="All" selected={() => filter() === "all"} onPress={() => filter.set("all")} />
+					<FilterChip label="Open" selected={() => filter() === "open"} onPress={() => filter.set("open")} />
+					<FilterChip label="Done" selected={() => filter() === "done"} onPress={() => filter.set("done")} />
 					<View class="flex-1" />
-					<GhostButton
-						label="Clear done"
-						disabled={() => doneCount() === 0}
-						onPress={clearDone}
-					/>
+					<GhostButton label="Clear done" disabled={() => doneCount() === 0} onPress={clearDone} />
 				</View>
 				<List
 					each={visibleTasks(filter(), query())}
-					keyExtractor={(task) => String(task.id)}
+					keyExtractor={task => String(task.id)}
 					estimatedItemSize={56}
-					empty={
-						<Text class="p-3 text-muted-foreground">
-							No tasks match.
-						</Text>
-					}
+					empty={<Text class="p-3 text-muted-foreground">No tasks match.</Text>}
 					class="flex-1"
 				>
 					{/* A cell shows other rows as it is reused: read the item where it is used, keep no state here. */}
-					{(task) => (
+					{task => (
 						<Button
 							onPress={() => nav.push({ name: "task", id: task().id })}
 							class="flex-row items-center gap-3 rounded-(--radius) p-3 active:bg-muted"
 						>
 							<Text
 								class={
-									task().done
-										? "flex-1 text-muted-foreground line-through"
-										: "flex-1 text-foreground"
+									task().done ? "flex-1 text-muted-foreground line-through" : "flex-1 text-foreground"
 								}
 							>
 								{task().title}
 							</Text>
-							<Text class="text-xs text-muted-foreground">
-								{`Priority ${task().priority}`}
-							</Text>
+							<Text class="text-xs text-muted-foreground">{`Priority ${task().priority}`}</Text>
 							<Text
 								class={
 									task().done
@@ -119,13 +81,8 @@ export function TaskList() {
 					)}
 				</List>
 				<View class="flex-row items-center gap-2">
-					<GhostButton
-						label="Counter"
-						onPress={() => nav.push({ name: "counter" })}
-					/>
-					<Text class="flex-1 text-right text-xs text-muted-foreground">
-						Tap a task for details
-					</Text>
+					<GhostButton label="Counter" onPress={() => nav.push({ name: "counter" })} />
+					<Text class="flex-1 text-right text-xs text-muted-foreground">Tap a task for details</Text>
 				</View>
 			</View>
 		</NavPage>
