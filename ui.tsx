@@ -43,14 +43,14 @@ export const FilterChip = (props: FilterChipProps): JSX.Element => (
 	</Button>
 )
 
-export interface PrimaryButtonProps {
+export interface ButtonPrimaryProps {
 	label: string
 	disabled?: () => boolean
 	onPress: () => void
 }
 
 /** The one primary action of a section. */
-export const PrimaryButton = (props: PrimaryButtonProps): JSX.Element => (
+export const ButtonPrimary = (props: ButtonPrimaryProps): JSX.Element => (
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
@@ -59,19 +59,51 @@ export const PrimaryButton = (props: PrimaryButtonProps): JSX.Element => (
 	</Button>
 )
 
-export interface SecondaryButtonProps {
+export interface ButtonSecondaryProps {
 	label: string
 	disabled?: () => boolean
 	onPress: () => void
 }
 
 /** A secondary action: bordered, quiet until pressed. */
-export const SecondaryButton = (props: SecondaryButtonProps): JSX.Element => (
+export const ButtonSecondary = (props: ButtonSecondaryProps): JSX.Element => (
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
 		class={cx(buttonBaseClass, "border border-border hover:bg-muted")}>
 		<Text class="text-foreground">{props.label}</Text>
+	</Button>
+)
+
+export interface ButtonDangerPrimaryProps {
+	label: string
+	disabled?: () => boolean
+	onPress: () => void
+}
+
+/** A destructive action that should be hard to miss: filled red. */
+export const ButtonDangerPrimary = (props: ButtonDangerPrimaryProps): JSX.Element => (
+	<Button
+		disabled={props.disabled ? props.disabled() : undefined}
+		onPress={props.onPress}
+		class={cx(buttonBaseClass, "bg-destructive hover:bg-destructive/90")}>
+		<Text class="text-white">{props.label}</Text>
+	</Button>
+)
+
+export interface ButtonDangerSecondaryProps {
+	label: string
+	disabled?: () => boolean
+	onPress: () => void
+}
+
+/** A destructive secondary action: red outline, quiet until hovered. */
+export const ButtonDangerSecondary = (props: ButtonDangerSecondaryProps): JSX.Element => (
+	<Button
+		disabled={props.disabled ? props.disabled() : undefined}
+		onPress={props.onPress}
+		class={cx(buttonBaseClass, "border border-destructive hover:bg-destructive/20")}>
+		<Text class="text-destructive">{props.label}</Text>
 	</Button>
 )
 

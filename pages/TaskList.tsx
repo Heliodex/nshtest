@@ -4,7 +4,7 @@ import { Button, Input, NavPage } from "nsh/base"
 import { Header } from "../components/Header"
 import { nav } from "../nav"
 import { addTask, clearDone, doneCount, openCount, TaskFilter, visibleTasks } from "../store"
-import { FilterChip, SecondaryButton, PrimaryButton, Stat } from "../ui"
+import { FilterChip, ButtonSecondary, ButtonPrimary, Stat } from "../ui"
 
 export function TaskList(): JSX.Element {
 	// Transient view state belongs to the page that renders it.
@@ -31,7 +31,7 @@ export function TaskList(): JSX.Element {
 						testID="new-task"
 						class="flex-1 rounded-(--radius) border border-input px-3 py-2 text-foreground transition-colors hover:border-foreground/40"
 					/>
-					<PrimaryButton label="Add" disabled={() => !draft().trim()} onPress={submit} />
+					<ButtonPrimary label="Add" disabled={() => !draft().trim()} onPress={submit} />
 				</View>
 				<Input
 					value={query()}
@@ -45,7 +45,7 @@ export function TaskList(): JSX.Element {
 					<FilterChip label="Open" selected={() => filter() === "open"} onPress={() => filter.set("open")} />
 					<FilterChip label="Done" selected={() => filter() === "done"} onPress={() => filter.set("done")} />
 					<View class="flex-1" />
-					<SecondaryButton label="Clear done" disabled={() => doneCount() === 0} onPress={clearDone} />
+					<ButtonSecondary label="Clear done" disabled={() => doneCount() === 0} onPress={clearDone} />
 				</View>
 				<List
 					each={visibleTasks(filter(), query())}
@@ -73,7 +73,7 @@ export function TaskList(): JSX.Element {
 					)}
 				</List>
 				<View class="flex-row items-center gap-2">
-					<SecondaryButton label="Counter" onPress={() => nav.push({ name: "counter" })} />
+					<ButtonSecondary label="Counter" onPress={() => nav.push({ name: "counter" })} />
 					<Text class="flex-1 text-right text-xs text-muted-foreground">Tap a task for details</Text>
 				</View>
 			</View>

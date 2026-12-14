@@ -2,7 +2,7 @@
 import { type JSX, signal, Text, View } from "nsh"
 import { NavPage } from "nsh/base"
 import { Header } from "../components/Header"
-import { SecondaryButton, PickerSlider, PrimaryButton } from "../ui"
+import { ButtonSecondary, PickerSlider, ButtonPrimary } from "../ui"
 
 export function CounterPage(): JSX.Element {
 	const count = signal(0)
@@ -17,9 +17,9 @@ export function CounterPage(): JSX.Element {
 				</View>
 				<Text class="text-muted-foreground">{`Step: ${step()}`}</Text>
 				<View class="flex-row gap-2">
-					<SecondaryButton label="Minus" onPress={() => count.update(c => c - step())} />
-					<PrimaryButton label="Tap" onPress={() => count.update(c => c + step())} />
-					<SecondaryButton label="Reset" onPress={() => count.set(0)} />
+					<ButtonSecondary label="Minus" onPress={() => count.update(c => c - step())} />
+					<ButtonPrimary label="Tap" onPress={() => count.update(c => c + step())} />
+					<ButtonSecondary label="Reset" onPress={() => count.set(0)} />
 				</View>
 			</View>
 		</NavPage>

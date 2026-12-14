@@ -1,10 +1,10 @@
 // A task's page: a controlled switch, a priority slider, and a system alert before a removal that cannot be undone.
 import { type JSX, Text, View } from "nsh"
-import { AlertDialog, Button, NavPage } from "nsh/base"
+import { AlertDialog, NavPage } from "nsh/base"
 import { Header } from "../components/Header"
 import { nav } from "../nav"
 import { removeTask, setTaskDone, setTaskPriority, taskById, type Task } from "../store"
-import { DoneSwitch, PickerSlider } from "../ui"
+import { ButtonDangerSecondary, DoneSwitch, PickerSlider } from "../ui"
 
 export interface TaskDetailProps {
 	id: number
@@ -45,11 +45,9 @@ export function TaskDetail(props: TaskDetailProps): JSX.Element {
 					/>
 					<Text class="text-xs text-muted-foreground">1 is someday, 5 is today.</Text>
 				</View>
-				<Button
-					onPress={confirmRemove}
-					class="cursor-pointer self-start rounded-(--radius) border border-destructive px-4 py-2 transition-colors hover:bg-destructive/20 active:opacity-60">
-					<Text class="text-destructive">Remove</Text>
-				</Button>
+				<View class="self-start">
+					<ButtonDangerSecondary label="Remove" onPress={confirmRemove} />
+				</View>
 			</View>
 		</NavPage>
 	)
