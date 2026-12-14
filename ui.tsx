@@ -3,6 +3,13 @@
 import { type JSX, Text, View } from "nsh"
 import { Button, Slider, Switch } from "nsh/base"
 
+/** Joins class-name parts, dropping the falsy ones a condition left behind. */
+export const cx = (...parts: Array<string | false | undefined>): string => parts.filter(Boolean).join(" ")
+
+/** The shape every button in the app shares; variants add only their colors. */
+const buttonBaseClass =
+	"cursor-pointer rounded-(--radius) px-4 py-2 transition-colors active:opacity-60 disabled:opacity-40"
+
 export interface StatProps {
 	value: () => number
 	label: string
@@ -26,11 +33,10 @@ export interface FilterChipProps {
 export const FilterChip = (props: FilterChipProps): JSX.Element => (
 	<Button
 		onPress={props.onPress}
-		class={
-			props.selected()
-				? "cursor-pointer rounded-full bg-primary px-3 py-1.5 transition-colors hover:bg-primary/90"
-				: "cursor-pointer rounded-full bg-muted px-3 py-1.5 transition-colors hover:bg-foreground/10 active:bg-muted/70"
-		}>
+		class={cx(
+			"cursor-pointer rounded-full px-3 py-1.5 transition-colors",
+			props.selected() ? "bg-primary hover:bg-primary/90" : "bg-muted hover:bg-foreground/10 active:bg-muted/70",
+		)}>
 		<Text class={props.selected() ? "text-primary-foreground" : "text-foreground"}>{props.label}</Text>
 	</Button>
 )
@@ -46,7 +52,7 @@ export const PrimaryButton = (props: PrimaryButtonProps): JSX.Element => (
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
-		class="cursor-pointer rounded-(--radius) bg-primary px-4 py-2 transition-colors hover:bg-primary/90 active:opacity-60 disabled:opacity-40">
+		class={cx(buttonBaseClass, "bg-primary hover:bg-primary/90")}>
 		<Text class="text-primary-foreground">{props.label}</Text>
 	</Button>
 )
@@ -62,7 +68,7 @@ export const SecondaryButton = (props: SecondaryButtonProps): JSX.Element => (
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
-		class="cursor-pointer rounded-(--radius) border border-border px-4 py-2 transition-colors hover:bg-muted active:opacity-60 disabled:opacity-40">
+		class={cx(buttonBaseClass, "border border-border hover:bg-muted")}>
 		<Text class="text-foreground">{props.label}</Text>
 	</Button>
 )
