@@ -1,17 +1,17 @@
 // The task list page: counts, a draft input, search, filters and a virtualized list.
-import { List, signal, Text, View } from "nsh"
+import { type JSX, List, signal, Text, View } from "nsh"
 import { Button, Input, NavPage } from "nsh/base"
 import { Header } from "../components/Header"
 import { nav } from "../nav"
 import { addTask, clearDone, doneCount, openCount, TaskFilter, visibleTasks } from "../store"
 import { FilterChip, GhostButton, PrimaryButton, Stat } from "../ui"
 
-export function TaskList() {
+export function TaskList(): JSX.Element {
 	// Transient view state belongs to the page that renders it.
 	const draft = signal("")
 	const query = signal("")
 	const filter = signal<TaskFilter>("all")
-	const submit = () => {
+	const submit = (): void => {
 		if (addTask(draft())) draft.set("")
 	}
 	return (

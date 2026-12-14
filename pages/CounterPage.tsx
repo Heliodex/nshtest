@@ -1,10 +1,10 @@
 // The counter, grown up: a tap adds the slider's step, and the count can go below zero.
-import { signal, Text, View } from "nsh"
+import { type JSX, signal, Text, View } from "nsh"
 import { NavPage } from "nsh/base"
 import { Header } from "../components/Header"
 import { GhostButton, PickerSlider, PrimaryButton } from "../ui"
 
-export function CounterPage() {
+export function CounterPage(): JSX.Element {
 	const count = signal(0)
 	const step = signal(1)
 	return (

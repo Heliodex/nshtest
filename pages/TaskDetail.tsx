@@ -1,15 +1,19 @@
 // A task's page: a controlled switch, a priority slider, and a system alert before a removal that cannot be undone.
-import { Text, View } from "nsh"
+import { type JSX, Text, View } from "nsh"
 import { AlertDialog, Button, NavPage } from "nsh/base"
 import { Header } from "../components/Header"
 import { nav } from "../nav"
-import { removeTask, setTaskDone, setTaskPriority, taskById } from "../store"
+import { removeTask, setTaskDone, setTaskPriority, taskById, type Task } from "../store"
 import { DoneSwitch, PickerSlider } from "../ui"
 
-export function TaskDetail(props: { id: number }) {
+export interface TaskDetailProps {
+	id: number
+}
+
+export function TaskDetail(props: TaskDetailProps): JSX.Element {
 	// A closure, so the task is read where it is used and follows the store.
-	const task = () => taskById(props.id)
-	const confirmRemove = async () => {
+	const task = (): Task | undefined => taskById(props.id)
+	const confirmRemove = async (): Promise<void> => {
 		const { action } = await AlertDialog.show({
 			title: "Remove this task?",
 			actions: [
