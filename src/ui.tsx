@@ -194,11 +194,11 @@ export const PickerSlider = (props: PickerSliderProps): JSX.Element => (
 			if (typeof value === "number") props.onChange(value)
 		}}
 		class="flex-1 flex-row items-center gap-2"
-		trackClass="h-6 flex-1 justify-center px-2 cursor-pointer transition duration-150 motion-reduce:transition-none"
+		trackClass="h-6 flex-1 justify-center px-2 cursor-grab transition duration-150 motion-reduce:transition-none active:cursor-grabbing"
 		indicatorClass="h-1.5 rounded-full bg-muted transition-colors duration-150 hover:bg-foreground/20"
 		indicatorStyle={{ boxShadow: `inset 0 0 0 1px ${token("border")}` }}
 		rangeClass="rounded-full bg-primary hover:brightness-105"
-		thumbClass="size-5 cursor-pointer rounded-full border-2 border-foreground bg-background transition duration-150 hover:scale-110 hover:brightness-105 active:scale-110 active:brightness-95 data-dragging:scale-110 focus-visible:outline-3 focus-visible:outline-ring/50 motion-reduce:transition-none">
+		thumbClass="size-5 cursor-grab rounded-full border-2 border-foreground bg-background transition duration-150 hover:scale-110 hover:brightness-105 active:scale-110 active:cursor-grabbing active:brightness-95 data-dragging:scale-110 data-dragging:cursor-grabbing focus-visible:outline-3 focus-visible:outline-ring/50 motion-reduce:transition-none">
 		<Text class="w-8 text-right text-foreground">{props.value()}</Text>
 	</Slider>
 )
@@ -277,6 +277,7 @@ export const PickerSelect = <T extends string>(props: PickerSelectProps<T>): JSX
 			}
 			popupClass="rounded-(--radius) border border-foreground/30 bg-popover p-1"
 			itemClass="cursor-pointer rounded-(--radius) px-3 py-2 text-foreground transition-colors hover:bg-foreground/10 focus:bg-foreground/10 selected:bg-primary selected:text-primary-foreground selected:hover:bg-primary focus:selected:bg-primary focus:selected:text-primary-foreground"
+			renderItem={item => <Text class="cursor-pointer">{item.title}</Text>}
 		/>
 	)
 }
