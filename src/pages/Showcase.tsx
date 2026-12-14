@@ -115,7 +115,7 @@ export function Showcase(): JSX.Element {
 							onChange={({ value }) => draft.set(value)}
 							placeholder="Type something"
 							testID="demo-input"
-							class="rounded-(--radius) border border-input px-3 py-2 text-foreground transition-colors hover:border-foreground/40"
+							class="rounded-(--radius) border border-input bg-muted px-3 py-2 text-foreground transition-colors hover:border-foreground/40"
 						/>
 						<Text class="text-xs text-muted-foreground">{`Input: ${draft()}`}</Text>
 					</Section>

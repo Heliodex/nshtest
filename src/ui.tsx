@@ -35,7 +35,9 @@ export const FilterChip = (props: FilterChipProps): JSX.Element => (
 		onPress={props.onPress}
 		class={cx(
 			"cursor-pointer rounded-full px-3 py-1.5 transition-colors",
-			props.selected() ? "bg-primary hover:bg-primary/90" : "hover:bg-foreground/10 active:bg-foreground/15",
+			props.selected()
+				? "bg-primary hover:bg-primary/90"
+				: "bg-background hover:bg-foreground/10 active:bg-foreground/15",
 		)}>
 		<Text class="text-foreground" classList={{ "text-primary-foreground": props.selected() }}>
 			{props.label}
@@ -159,16 +161,18 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
 			checked={props.checked()}
 			onChange={({ checked }) => props.onChange(checked)}
 			class="cursor-pointer flex-row items-center gap-3"
-			trackClass="w-11 cursor-pointer rounded-full border border-border p-0.5 hover:border-foreground/60 hover:brightness-105"
+			trackClass="w-11 cursor-pointer rounded-full border border-foreground/30 p-0.5 hover:border-foreground/60 hover:brightness-105"
 			trackStyle={{
 				backgroundColor: travel.interpolate({
 					inputRange: [0, 1],
 					outputRange: [token("muted"), token("primary")],
 				}),
+				boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.25)",
 			}}
 			thumbClass="size-5 cursor-pointer rounded-full border-2 border-foreground bg-background hover:brightness-105"
 			thumbStyle={{
 				transform: [{ translateX: travel.interpolate({ inputRange: [0, 1], outputRange: [0, 20] }) }],
+				boxShadow: "0 1px 3px rgba(0, 0, 0, 0.35)",
 			}}>
 			<Text class="text-foreground">{props.label}</Text>
 		</Switch>
