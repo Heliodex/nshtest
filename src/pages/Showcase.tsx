@@ -12,6 +12,8 @@ import {
 	DoneSwitch,
 	FilterGroup,
 	foregroundWash,
+	PickerCheckbox,
+	PickerSelect,
 	PickerSlider,
 	Stat,
 } from "../ui"
@@ -34,6 +36,15 @@ export function Showcase(): JSX.Element {
 	const level = signal(3)
 	const draft = signal("")
 	const many = signal("all")
+	const fruit = signal("banana")
+	const checks = signal<string[]>(["design"])
+	const parentState = (): boolean | "indeterminate" =>
+		checks().length === 3 ? true : checks().length === 0 ? false : "indeterminate"
+	const setCheck =
+		(label: string) =>
+		(checked: boolean): void => {
+			checks.set(checked ? [...checks(), label] : checks().filter(item => item !== label))
+		}
 	return (
 		<NavPage title="UI Demo" header={<Header title="UI Demo" />}>
 			<Scroll class="flex-1" testID="showcase-scroll">
@@ -151,6 +162,62 @@ export function Showcase(): JSX.Element {
 							onChange={value => many.set(value)}
 						/>
 						<Text class="text-xs text-muted-foreground">{`Selected: ${many()}`}</Text>
+					</Section>
+					<Section title="Select">
+						<PickerSelect
+							label="Fruit"
+							options={[
+								{ value: "apple", label: "Apple" },
+								{ value: "banana", label: "Banana" },
+								{ value: "cherry", label: "Cherry" },
+								{ value: "mango", label: "Mango" },
+							]}
+							value={fruit}
+							onChange={value => fruit.set(value)}
+						/>
+						<Text class="text-xs text-muted-foreground">{`Selected: ${fruit()}`}</Text>
+					</Section>
+					<Section title="Checkboxes">
+						<PickerCheckbox
+							checked={parentState}
+							label="Select all"
+							onChange={checked => checks.set(checked ? ["design", "docs", "release"] : [])}
+						/>
+						<PickerCheckbox
+							checked={() => checks().includes("design")}
+							label="Design"
+							onChange={setCheck("design")}
+						/>
+						<PickerCheckbox
+							checked={() => checks().includes("docs")}
+							label="Docs"
+							onChange={setCheck("docs")}
+						/>
+						<PickerCheckbox
+							checked={() => checks().includes("release")}
+							label="Release"
+							onChange={setCheck("release")}
+						/>
+					</Section>
+					<Section title="Joined buttons">
+						<View class="flex-row">
+							<ButtonPrimary label="Join left" class="rounded-r-none" onPress={() => undefined} />
+							<ButtonPrimary label="Join center" class="-ml-px rounded-none" onPress={() => undefined} />
+							<ButtonPrimary label="Join right" class="-ml-px rounded-l-none" onPress={() => undefined} />
+						</View>
+						<View class="flex-row">
+							<ButtonSecondary label="One" class="rounded-r-none" onPress={() => undefined} />
+							<ButtonSecondary label="Two" class="-ml-px rounded-none" onPress={() => undefined} />
+							<ButtonSecondary label="Three" class="-ml-px rounded-l-none" onPress={() => undefined} />
+						</View>
+						<View class="flex-row">
+							<ButtonDangerPrimary label="Delete" class="rounded-r-none" onPress={() => undefined} />
+							<ButtonDangerSecondary
+								label="Cancel"
+								class="-ml-px rounded-l-none"
+								onPress={() => undefined}
+							/>
+						</View>
 					</Section>
 					<Section title="List">
 						<List

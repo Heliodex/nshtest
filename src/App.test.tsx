@@ -25,6 +25,31 @@ test("the showcase displays every component and navigates", async (): Promise<vo
 		await app.wait(250)
 	}
 	await app.waitFor("Selected: research")
+	// The select chooses from its list.
+	for (let i = 0; i < 3 && !app.texts().includes("Selected: cherry"); i++) {
+		await app.press("Banana")
+		try {
+			await app.press("Cherry")
+		} catch {
+			await app.wait(250)
+		}
+	}
+	await app.waitFor("Selected: cherry")
+	// The parent checkbox is mixed while the selection is partial, then follows its children.
+	expect(app.accessibility("role:checkbox[Select all]")?.checked).toBe("mixed")
+	for (let i = 0; i < 5 && app.accessibility("role:checkbox[Select all]")?.checked !== "true"; i++) {
+		await app.press("role:checkbox[Select all]")
+		await app.wait(250)
+	}
+	expect(app.accessibility("role:checkbox[Select all]")?.checked).toBe("true")
+	for (let i = 0; i < 5 && app.accessibility("role:checkbox[Select all]")?.checked !== "mixed"; i++) {
+		await app.press("role:checkbox[Design]")
+		await app.wait(250)
+	}
+	expect(app.accessibility("role:checkbox[Select all]")?.checked).toBe("mixed")
+	// Joined buttons are present and pressable.
+	expect(app.enabled("role:button[Join center]")).toBe(true)
+	await app.press("role:button[Join center]")
 	// Navigation reaches the taskboard.
 	await app.press("role:button[Open Taskboard]")
 	await app.waitFor("role:button[Add]")
