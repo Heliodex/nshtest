@@ -11,7 +11,7 @@ const buttonBaseClass =
 	"cursor-pointer rounded-(--radius) px-4 py-2 transition-colors active:opacity-60 disabled:opacity-40"
 
 export interface StatProps {
-	value: () => number
+	value(): number
 	label: string
 }
 
@@ -25,8 +25,8 @@ export const Stat = (props: StatProps): JSX.Element => (
 
 export interface FilterChipProps {
 	label: string
-	selected: () => boolean
-	onPress: () => void
+	selected(): boolean
+	onPress(): void
 }
 
 /** A filter choice: the selected one is filled with the primary color. */
@@ -45,8 +45,8 @@ export const FilterChip = (props: FilterChipProps): JSX.Element => (
 
 export interface ButtonPrimaryProps {
 	label: string
-	disabled?: () => boolean
-	onPress: () => void
+	disabled?(): boolean
+	onPress(): void
 }
 
 /** The one primary action of a section. */
@@ -61,8 +61,8 @@ export const ButtonPrimary = (props: ButtonPrimaryProps): JSX.Element => (
 
 export interface ButtonSecondaryProps {
 	label: string
-	disabled?: () => boolean
-	onPress: () => void
+	disabled?(): boolean
+	onPress(): void
 }
 
 /** A secondary action: bordered, quiet until pressed. */
@@ -77,8 +77,8 @@ export const ButtonSecondary = (props: ButtonSecondaryProps): JSX.Element => (
 
 export interface ButtonDangerPrimaryProps {
 	label: string
-	disabled?: () => boolean
-	onPress: () => void
+	disabled?(): boolean
+	onPress(): void
 }
 
 /** A destructive action that should be hard to miss: filled red. */
@@ -93,8 +93,8 @@ export const ButtonDangerPrimary = (props: ButtonDangerPrimaryProps): JSX.Elemen
 
 export interface ButtonDangerSecondaryProps {
 	label: string
-	disabled?: () => boolean
-	onPress: () => void
+	disabled?(): boolean
+	onPress(): void
 }
 
 /** A destructive secondary action: red outline, quiet until hovered. */
@@ -108,12 +108,12 @@ export const ButtonDangerSecondary = (props: ButtonDangerSecondaryProps): JSX.El
 )
 
 export interface PickerSliderProps {
-	value: () => number
+	value(): number
 	min: number
 	max: number
 	step?: number
 	label: string
-	onChange: (value: number) => void
+	onChange(value: number): void
 }
 
 /** A slider with its value beside it: a sunken rail, a primary fill, a round thumb. */
@@ -137,9 +137,9 @@ export const PickerSlider = (props: PickerSliderProps): JSX.Element => (
 )
 
 export interface DoneSwitchProps {
-	checked: () => boolean
+	checked(): boolean
 	label: string
-	onChange: (checked: boolean) => void
+	onChange(checked: boolean): void
 }
 
 /** The spring the switch knob travels on: gpui-kit's `spring_move`, 280 ms at a damping ratio of 0.85. */
@@ -151,7 +151,7 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
 	effect(() => {
 		const on = props.checked()
 		if (reduceMotion()) travel.set(on ? 1 : 0)
-		else travel.spring(on ? 1 : 0, springMove)
+		else travel.spring(on ? 1 : 0, springMove).catch(() => undefined)
 	})
 	return (
 		<Switch
