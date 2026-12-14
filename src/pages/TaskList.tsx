@@ -29,7 +29,8 @@ export function TaskList(): JSX.Element {
 						onSubmit={submit}
 						placeholder="New task"
 						testID="new-task"
-						class="flex-1 rounded-(--radius) border border-input bg-muted px-3 py-2 text-foreground transition-colors hover:border-foreground/40"
+						class="flex-1 rounded-(--radius) border border-foreground/30 bg-muted px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
+						style={{ boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)" }}
 					/>
 					<ButtonPrimary label="Add" disabled={() => !draft().trim()} onPress={submit} />
 				</View>
@@ -38,10 +39,11 @@ export function TaskList(): JSX.Element {
 					onChange={({ value }) => query.set(value)}
 					placeholder="Search tasks"
 					testID="search"
-					class="rounded-(--radius) border border-input bg-muted px-3 py-2 text-foreground transition-colors hover:border-foreground/40"
+					class="rounded-(--radius) border border-foreground/30 bg-muted px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
+					style={{ boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)" }}
 				/>
 				<View class="flex-row items-center gap-2">
-					<View class="flex-row gap-1 rounded-full border border-border bg-muted p-1">
+					<View class="flex-row gap-1 rounded-full border border-foreground/30 bg-foreground/10 p-1">
 						<FilterChip label="All" selected={() => filter() === "all"} onPress={() => filter.set("all")} />
 						<FilterChip
 							label="Open"
