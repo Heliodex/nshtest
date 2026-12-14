@@ -10,6 +10,16 @@ export const cx = (...parts: (string | false | undefined)[]): string => parts.fi
 const buttonBaseClass =
 	"cursor-pointer rounded-(--radius) px-4 py-2 transition-colors active:opacity-60 disabled:opacity-40"
 
+/** The foreground token at an opacity, as a wash over the page background. */
+export function foregroundWash(opacity: number): string {
+	const foreground = token("foreground")
+	if (!foreground.startsWith("#") || foreground.length < 7) return token("muted")
+	const alpha = Math.round(opacity * 255)
+		.toString(16)
+		.padStart(2, "0")
+	return `${foreground.slice(0, 7)}${alpha}`
+}
+
 export interface StatProps {
 	value(): number
 	label: string
@@ -163,9 +173,8 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
 			trackStyle={{
 				backgroundColor: travel.interpolate({
 					inputRange: [0, 1],
-					outputRange: [token("muted"), token("primary")],
+					outputRange: [foregroundWash(0.25), token("primary")],
 				}),
-				boxShadow: "inset 0 2px 4px rgba(0, 0, 0, 0.35)",
 			}}
 			thumbClass="size-5 cursor-pointer rounded-full border-2 border-foreground bg-background hover:brightness-105"
 			thumbStyle={{

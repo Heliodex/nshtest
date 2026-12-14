@@ -11,6 +11,7 @@ import {
 	ButtonSecondary,
 	DoneSwitch,
 	FilterChip,
+	foregroundWash,
 	PickerSlider,
 	Stat,
 } from "../ui"
@@ -115,8 +116,11 @@ export function Showcase(): JSX.Element {
 							onChange={({ value }) => draft.set(value)}
 							placeholder="Type something"
 							testID="demo-input"
-							class="rounded-(--radius) border border-foreground/30 bg-muted px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
-							style={{ boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)" }}
+							class="rounded-(--radius) border border-foreground/30 px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
+							style={{
+								backgroundColor: foregroundWash(0.25),
+								boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)",
+							}}
 						/>
 						<Text class="text-xs text-muted-foreground">{`Input: ${draft()}`}</Text>
 					</Section>

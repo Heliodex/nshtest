@@ -4,7 +4,7 @@ import { Button, Input, NavPage } from "nsh/base"
 import { Header } from "../components/Header"
 import { nav } from "../nav"
 import { addTask, clearDone, doneCount, openCount, type TaskFilter, visibleTasks } from "../store"
-import { FilterChip, ButtonSecondary, ButtonPrimary, Stat } from "../ui"
+import { FilterChip, foregroundWash, ButtonSecondary, ButtonPrimary, Stat } from "../ui"
 
 export function TaskList(): JSX.Element {
 	// Transient view state belongs to the page that renders it.
@@ -29,8 +29,11 @@ export function TaskList(): JSX.Element {
 						onSubmit={submit}
 						placeholder="New task"
 						testID="new-task"
-						class="flex-1 rounded-(--radius) border border-foreground/30 bg-muted px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
-						style={{ boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)" }}
+						class="flex-1 rounded-(--radius) border border-foreground/30 px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
+						style={{
+							backgroundColor: foregroundWash(0.25),
+							boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)",
+						}}
 					/>
 					<ButtonPrimary label="Add" disabled={() => !draft().trim()} onPress={submit} />
 				</View>
@@ -39,8 +42,11 @@ export function TaskList(): JSX.Element {
 					onChange={({ value }) => query.set(value)}
 					placeholder="Search tasks"
 					testID="search"
-					class="rounded-(--radius) border border-foreground/30 bg-muted px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
-					style={{ boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)" }}
+					class="rounded-(--radius) border border-foreground/30 px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
+					style={{
+						backgroundColor: foregroundWash(0.25),
+						boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)",
+					}}
 				/>
 				<View class="flex-row items-center gap-2">
 					<View class="flex-row gap-1 rounded-full border border-foreground/30 bg-foreground/10 p-1">
