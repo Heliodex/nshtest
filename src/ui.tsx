@@ -4,7 +4,7 @@ import { createAnimatedValue, effect, type JSX, reduceMotion, Text, token, View 
 import { Button, Slider, Switch } from "nsh/base"
 
 /** Joins class-name parts, dropping the falsy ones a condition left behind. */
-export const cx = (...parts: Array<string | false | undefined>): string => parts.filter(Boolean).join(" ")
+export const cx = (...parts: (string | false | undefined)[]): string => parts.filter(Boolean).join(" ")
 
 /** The shape every button in the app shares; variants add only their colors. */
 const buttonBaseClass =

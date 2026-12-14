@@ -3,7 +3,8 @@ import { type JSX, List, signal, Text, View } from "nsh"
 import { Button, Input, NavPage } from "nsh/base"
 import { Header } from "../components/Header"
 import { nav } from "../nav"
-import { addTask, clearDone, doneCount, openCount, TaskFilter, visibleTasks } from "../store"
+import type { TaskFilter} from "../store";
+import { addTask, clearDone, doneCount, openCount, visibleTasks } from "../store"
 import { FilterChip, ButtonSecondary, ButtonPrimary, Stat } from "../ui"
 
 export function TaskList(): JSX.Element {
