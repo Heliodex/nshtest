@@ -46,25 +46,33 @@ export interface FilterGroupProps<T extends string = string> {
 
 /** A segmented filter: the primary pill slides to the selected chip. */
 export const FilterGroup = <T extends string>(props: FilterGroupProps<T>): JSX.Element => {
-	const frames = signal(props.options.map(() => ({ x: 0, width: 0 })))
-	const record = (at: number, x: number, width: number): void => {
+	const frames = signal(props.options.map(() => ({ x: 0, y: 0, width: 0, height: 0 })))
+	const record = (at: number, x: number, y: number, width: number, height: number): void => {
 		const current = frames()
-		if (current[at]?.x !== x || current[at]?.width !== width)
-			frames.set(current.map((frame, i) => (i === at ? { x, width } : frame)))
+		const frame = current[at]
+		if (frame?.x !== x || frame?.y !== y || frame?.width !== width || frame?.height !== height)
+			frames.set(current.map((saved, i) => (i === at ? { x, y, width, height } : saved)))
 	}
 	const index = (): number =>
 		Math.max(
 			0,
 			props.options.findIndex(option => option.value === props.value()),
 		)
-	const selected = (): { x: number; width: number } => frames()[index()] ?? { x: 5, width: 0 }
+	const selected = (): { x: number; y: number; width: number; height: number } =>
+		frames()[index()] ?? { x: 5, y: 5, width: 0, height: 0 }
 	const hovered = signal(-1)
 	return (
-		<View class="flex-row self-start gap-1 rounded-full border border-foreground/30 bg-foreground/10 p-1">
+		<View class="flex-row flex-wrap self-start gap-1 rounded-full border border-foreground/30 bg-foreground/10 p-1 max-w-full">
 			<View
 				class="rounded-full bg-primary transition-opacity duration-150"
 				classList={{ "opacity-85": hovered() === index() }}
-				style={{ position: "absolute", top: 5, bottom: 5, left: selected().x, width: selected().width }}
+				style={{
+					position: "absolute",
+					top: selected().y,
+					left: selected().x,
+					width: selected().width,
+					height: selected().height,
+				}}
 			/>
 			<Each of={props.options}>
 				{(option, at) => (
@@ -77,7 +85,9 @@ export const FilterGroup = <T extends string>(props: FilterGroupProps<T>): JSX.E
 						)}
 						onMouseEnter={() => hovered.set(at())}
 						onMouseLeave={() => hovered.set(-1)}
-						onLayout={({ bounds }) => record(at(), bounds.origin.x, bounds.size.width)}
+						onLayout={({ bounds }) =>
+							record(at(), bounds.origin.x, bounds.origin.y, bounds.size.width, bounds.size.height)
+						}
 						onPress={() => {
 							if (!reduceMotion())
 								LayoutAnimation.configureNext(LayoutAnimation.create(160, "easeInEaseOut"))
