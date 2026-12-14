@@ -60,7 +60,7 @@ export function TaskList(): JSX.Element {
 							class="cursor-pointer flex-row items-center gap-3 rounded-(--radius) p-3 transition-colors hover:bg-muted active:bg-muted">
 							<Text
 								class="flex-1 text-foreground"
-								classList={{ "text-muted-foreground": task().done, "line-through": task().done }}>
+								classList={{ "text-muted-foreground line-through": task().done }}>
 								{task().title}
 							</Text>
 							<Text class="text-xs text-muted-foreground">{`Priority ${task().priority}`}</Text>
