@@ -14,6 +14,17 @@ test("the showcase displays every component and navigates", async (): Promise<vo
 		await app.type("id:demo-input", "hello")
 	}
 	await app.waitFor("Input: hello")
+	// Long-label buttons are present and pressable.
+	await app.waitFor("Primary with a fairly long label that wraps across several lines inside the button")
+	await app.press(
+		"role:button[Danger primary with a fairly long label that wraps across several lines inside the button]",
+	)
+	// The many-chip filter selects by pill.
+	for (let i = 0; i < 3 && !app.texts().includes("Selected: research"); i++) {
+		await app.press("role:button[Research]")
+		await app.wait(250)
+	}
+	await app.waitFor("Selected: research")
 	// Navigation reaches the taskboard.
 	await app.press("role:button[Open Taskboard]")
 	await app.waitFor("role:button[Add]")

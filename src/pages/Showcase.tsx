@@ -33,6 +33,7 @@ export function Showcase(): JSX.Element {
 	const notifications = signal(false)
 	const level = signal(3)
 	const draft = signal("")
+	const many = signal("all")
 	return (
 		<NavPage title="UI Demo" header={<Header title="UI Demo" />}>
 			<Scroll class="flex-1" testID="showcase-scroll">
@@ -115,6 +116,41 @@ export function Showcase(): JSX.Element {
 							}}
 						/>
 						<Text class="text-xs text-muted-foreground">{`Input: ${draft()}`}</Text>
+					</Section>
+					<Section title="Long button labels">
+						<ButtonPrimary
+							label="Primary with a fairly long label that wraps across several lines inside the button"
+							onPress={() => undefined}
+						/>
+						<ButtonSecondary
+							label="Secondary with a fairly long label that should wrap across several lines inside the button"
+							onPress={() => undefined}
+						/>
+						<ButtonDangerPrimary
+							label="Danger primary with a fairly long label that wraps across several lines inside the button"
+							onPress={() => undefined}
+						/>
+						<ButtonDangerSecondary
+							label="Danger secondary with a fairly long label that wraps across several lines inside the button"
+							onPress={() => undefined}
+						/>
+					</Section>
+					<Section title="Filter chips (many)">
+						<FilterGroup
+							options={[
+								{ value: "all", label: "All" },
+								{ value: "bugs", label: "Bugs" },
+								{ value: "design", label: "Design" },
+								{ value: "docs", label: "Docs" },
+								{ value: "research", label: "Research" },
+								{ value: "marketing", label: "Marketing" },
+								{ value: "release", label: "Release" },
+								{ value: "support", label: "Support" },
+							]}
+							value={many}
+							onChange={value => many.set(value)}
+						/>
+						<Text class="text-xs text-muted-foreground">{`Selected: ${many()}`}</Text>
 					</Section>
 					<Section title="List">
 						<List
