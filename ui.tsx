@@ -84,7 +84,7 @@ export function PickerSlider(props: {
 			}}
 			class="flex-1 flex-row items-center gap-2"
 			trackClass="h-6 flex-1 justify-center px-2 cursor-pointer"
-			indicatorClass="h-1.5 rounded-full bg-muted"
+			indicatorClass="h-1.5 rounded-full border border-border bg-muted"
 			rangeClass="rounded-full bg-primary"
 			thumbClass="size-4 rounded-full border border-border bg-background transition duration-150"
 		>
@@ -104,8 +104,8 @@ export function DoneSwitch(props: {
 			checked={props.checked()}
 			onChange={({ checked }) => props.onChange(checked)}
 			class="flex-row items-center gap-3"
-			trackClass="w-11 rounded-full bg-muted p-0.5 transition-colors checked:bg-primary"
-			thumbClass="size-5 rounded-full bg-background transition-transform checked:translate-x-5"
+			trackClass="w-11 rounded-full border border-border bg-muted p-0.5 transition-colors checked:bg-primary"
+			thumbClass="size-5 rounded-full border border-border bg-background transition-transform checked:translate-x-5"
 		>
 			<Text class="text-foreground">{props.label}</Text>
 		</Switch>
