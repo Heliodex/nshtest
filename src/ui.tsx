@@ -1,7 +1,7 @@
 // The app's styled controls, built on nsh/base's unstyled behavior.
 // Pages compose these; they never style nsh/base controls themselves.
 import { createAnimatedValue, effect, type JSX, LayoutAnimation, reduceMotion, signal, Text, token, View } from "nsh"
-import { Button, Slider, Switch } from "nsh/base"
+import { Button, Checkbox, Select, Slider, Switch } from "nsh/base"
 
 /** Joins class-name parts, dropping the falsy ones a condition left behind. */
 export const cx = (...parts: (string | false | undefined)[]): string => parts.filter(Boolean).join(" ")
@@ -109,6 +109,7 @@ export interface ButtonPrimaryProps {
 	label: string
 	disabled?(): boolean
 	onPress(): void
+	class?: string
 }
 
 /** The one primary action of a section. */
@@ -116,7 +117,7 @@ export const ButtonPrimary = (props: ButtonPrimaryProps): JSX.Element => (
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
-		class={cx(buttonBaseClass, "bg-primary hover:bg-primary/90")}>
+		class={cx(buttonBaseClass, "bg-primary hover:bg-primary/90", props.class)}>
 		<Text class="text-primary-foreground">{props.label}</Text>
 	</Button>
 )
@@ -125,6 +126,7 @@ export interface ButtonSecondaryProps {
 	label: string
 	disabled?(): boolean
 	onPress(): void
+	class?: string
 }
 
 /** A secondary action: bordered, quiet until pressed. */
@@ -132,7 +134,7 @@ export const ButtonSecondary = (props: ButtonSecondaryProps): JSX.Element => (
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
-		class={cx(buttonBaseClass, "border border-border hover:bg-muted")}>
+		class={cx(buttonBaseClass, "border border-border hover:bg-muted", props.class)}>
 		<Text class="text-foreground">{props.label}</Text>
 	</Button>
 )
@@ -141,6 +143,7 @@ export interface ButtonDangerPrimaryProps {
 	label: string
 	disabled?(): boolean
 	onPress(): void
+	class?: string
 }
 
 /** A destructive action that should be hard to miss: filled red. */
@@ -148,7 +151,7 @@ export const ButtonDangerPrimary = (props: ButtonDangerPrimaryProps): JSX.Elemen
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
-		class={cx(buttonBaseClass, "bg-destructive hover:bg-destructive/90")}>
+		class={cx(buttonBaseClass, "bg-destructive hover:bg-destructive/90", props.class)}>
 		<Text class="text-white">{props.label}</Text>
 	</Button>
 )
@@ -157,6 +160,7 @@ export interface ButtonDangerSecondaryProps {
 	label: string
 	disabled?(): boolean
 	onPress(): void
+	class?: string
 }
 
 /** A destructive secondary action: red outline, quiet until hovered. */
@@ -164,7 +168,7 @@ export const ButtonDangerSecondary = (props: ButtonDangerSecondaryProps): JSX.El
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
-		class={cx(buttonBaseClass, "border border-destructive hover:bg-destructive/20")}>
+		class={cx(buttonBaseClass, "border border-destructive hover:bg-destructive/20", props.class)}>
 		<Text class="text-destructive">{props.label}</Text>
 	</Button>
 )
@@ -240,3 +244,75 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
 		</Switch>
 	)
 }
+
+export interface PickerSelectProps<T extends string = string> {
+	options: readonly FilterOption<T>[]
+	value(): T
+	label: string
+	onChange(value: T): void
+}
+
+/** A dropdown field styled like the text inputs, with the chosen title in its trigger. */
+export const PickerSelect = <T extends string>(props: PickerSelectProps<T>): JSX.Element => {
+	const title = (): string => props.options.find(option => option.value === props.value())?.label ?? ""
+	return (
+		<Select
+			items={props.options.map(option => ({ value: option.value, title: option.label }))}
+			value={props.value()}
+			accessibilityLabel={props.label}
+			onChange={({ value }) => {
+				const option = props.options.find(item => item.value === value)
+				if (option) props.onChange(option.value)
+			}}
+			trigger={
+				<View
+					class="flex-1 flex-row items-center justify-between gap-2 rounded-(--radius) border border-foreground/30 px-3 py-2"
+					style={{
+						backgroundColor: foregroundWash(0.25),
+						boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)",
+					}}>
+					<Text class="text-foreground">{title()}</Text>
+					<View class="mb-0.5 h-2 w-2 rotate-45 border-r-2 border-b-2 border-foreground/60" />
+				</View>
+			}
+			popupClass="rounded-(--radius) border border-foreground/30 bg-popover p-1"
+			itemClass="cursor-pointer rounded-(--radius) px-3 py-2 text-foreground transition-colors hover:bg-foreground/10 selected:bg-primary selected:text-primary-foreground"
+		/>
+	)
+}
+
+export interface PickerCheckboxProps {
+	checked(): boolean | "indeterminate"
+	label: string
+	onChange(checked: boolean): void
+}
+
+interface CheckboxMarkProps {
+	state(): boolean | "indeterminate"
+}
+
+const CheckboxMark = (props: CheckboxMarkProps): JSX.Element => (
+	<View class="flex-1 items-center justify-center">
+		<View
+			class="mb-[2px] h-[6px] w-[10px] -rotate-45 border-b-2 border-l-2 border-background transition-opacity duration-150"
+			classList={{ "opacity-0": props.state() !== true }}
+		/>
+		<View
+			class="absolute left-1/2 top-1/2 h-[2px] w-[10px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-background transition-opacity duration-150"
+			classList={{ "opacity-0": props.state() !== "indeterminate" }}
+		/>
+	</View>
+)
+
+/** A checkbox with its label after the box, the mark fading between a check and a dash. */
+export const PickerCheckbox = (props: PickerCheckboxProps): JSX.Element => (
+	<Checkbox
+		checked={props.checked() === true}
+		indeterminate={props.checked() === "indeterminate"}
+		onChange={({ checked }) => props.onChange(checked)}
+		class="flex-row cursor-pointer items-center gap-3"
+		indicatorClass="size-5 rounded-md border border-foreground/40 bg-background transition-colors duration-150 hover:border-foreground/60 checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary"
+		indicator={<CheckboxMark state={props.checked} />}>
+		<Text class="text-foreground">{props.label}</Text>
+	</Checkbox>
+)
