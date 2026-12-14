@@ -58,6 +58,7 @@ export function TaskList(): JSX.Element {
 						value={filter}
 						onChange={value => filter.set(value)}
 					/>
+					<View class="flex-1" />
 					<ButtonSecondary label="Clear done" disabled={() => doneCount() === 0} onPress={clearDone} />
 				</View>
 				<List

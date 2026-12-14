@@ -1,6 +1,6 @@
 // The app's styled controls, built on nsh/base's unstyled behavior.
 // Pages compose these; they never style nsh/base controls themselves.
-import { createAnimatedValue, effect, type JSX, LayoutAnimation, reduceMotion, Text, token, View } from "nsh"
+import { createAnimatedValue, effect, type JSX, LayoutAnimation, reduceMotion, signal, Text, token, View } from "nsh"
 import { Button, Slider, Switch } from "nsh/base"
 
 /** Joins class-name parts, dropping the falsy ones a condition left behind. */
@@ -46,29 +46,38 @@ export interface FilterGroupProps<T extends string = string> {
 
 /** A segmented filter: the primary pill slides to the selected chip. */
 export const FilterGroup = <T extends string>(props: FilterGroupProps<T>): JSX.Element => {
-	const index = (): number =>
-		Math.max(
+	const frames = signal(props.options.map(() => ({ x: 0, width: 0 })))
+	const record = (at: number, x: number, width: number): void => {
+		const current = frames()
+		if (current[at]?.x !== x || current[at]?.width !== width)
+			frames.set(current.map((frame, i) => (i === at ? { x, width } : frame)))
+	}
+	const selected = (): { x: number; width: number } => {
+		const at = Math.max(
 			0,
 			props.options.findIndex(option => option.value === props.value()),
 		)
-	const share = (at: number): `${number}%` => `${(at * 100) / props.options.length}%`
+		return frames()[at] ?? { x: 5, width: 0 }
+	}
 	return (
-		<View class="flex-row flex-1 rounded-full border border-foreground/30 bg-foreground/10">
+		<View class="flex-row self-start gap-1 rounded-full border border-foreground/30 bg-foreground/10 p-1">
 			<View
 				class="rounded-full bg-primary"
-				style={{ position: "absolute", top: 0, bottom: 0, left: share(index()), width: share(1) }}
+				style={{ position: "absolute", top: 5, bottom: 5, left: selected().x, width: selected().width }}
 			/>
 			<Each of={props.options}>
-				{option => (
+				{(option, at) => (
 					<Button
 						class={cx(
-							"flex-1 cursor-pointer rounded-full px-3 py-1.5 transition-colors",
+							"cursor-pointer rounded-full px-3 py-1.5 transition-colors",
 							props.value() === option().value
 								? "hover:bg-primary/90"
 								: "hover:bg-foreground/10 active:bg-foreground/15",
 						)}
+						onLayout={({ bounds }) => record(at(), bounds.origin.x, bounds.size.width)}
 						onPress={() => {
-							if (!reduceMotion()) LayoutAnimation.easeInEaseOut()
+							if (!reduceMotion())
+								LayoutAnimation.configureNext(LayoutAnimation.create(160, "easeInEaseOut"))
 							props.onChange(option().value)
 						}}>
 						<Text
