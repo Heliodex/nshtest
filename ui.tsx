@@ -1,6 +1,6 @@
 // The app's styled controls, built on nsh/base's unstyled behavior.
 // Pages compose these; they never style nsh/base controls themselves.
-import { type JSX, Text, View } from "nsh"
+import { createAnimatedValue, effect, type JSX, reduceMotion, Text, token, View } from "nsh"
 import { Button, Slider, Switch } from "nsh/base"
 
 /** Joins class-name parts, dropping the falsy ones a condition left behind. */
@@ -128,10 +128,10 @@ export const PickerSlider = (props: PickerSliderProps): JSX.Element => (
 			if (typeof value === "number") props.onChange(value)
 		}}
 		class="flex-1 flex-row items-center gap-2"
-		trackClass="h-6 flex-1 justify-center px-2 cursor-pointer"
-		indicatorClass="h-1.5 rounded-full border border-border bg-muted hover:border-foreground/60"
-		rangeClass="rounded-full bg-primary transition hover:brightness-105"
-		thumbClass="size-5 cursor-pointer rounded-full border-2 border-foreground bg-background transition duration-150 hover:scale-110 hover:brightness-105">
+		trackClass="h-6 flex-1 justify-center px-2 cursor-pointer transition duration-150 motion-reduce:transition-none"
+		indicatorClass="h-1.5 rounded-full border border-border bg-muted transition-colors duration-150 hover:border-foreground/60"
+		rangeClass="rounded-full bg-primary hover:brightness-105"
+		thumbClass="size-5 cursor-pointer rounded-full border-2 border-foreground bg-background transition duration-150 hover:scale-110 hover:brightness-105 active:scale-110 active:brightness-95 data-dragging:scale-110 focus-visible:outline-3 focus-visible:outline-ring/50 motion-reduce:transition-none">
 		<Text class="w-8 text-right text-foreground">{props.value()}</Text>
 	</Slider>
 )
@@ -142,14 +142,34 @@ export interface DoneSwitchProps {
 	onChange: (checked: boolean) => void
 }
 
-/** A switch with its label after the track, sliding with a transition. */
-export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => (
-	<Switch
-		checked={props.checked()}
-		onChange={({ checked }) => props.onChange(checked)}
-		class="cursor-pointer flex-row items-center gap-3"
-		trackClass="w-11 cursor-pointer rounded-full border border-border bg-muted p-0.5 transition-colors checked:bg-primary hover:border-foreground/60 hover:brightness-105"
-		thumbClass="size-5 cursor-pointer rounded-full border-2 border-foreground bg-background transition-transform checked:translate-x-5 hover:scale-110 hover:brightness-105">
-		<Text class="text-foreground">{props.label}</Text>
-	</Switch>
-)
+/** The spring the switch knob travels on: gpui-kit's `spring_move`, 280 ms at a damping ratio of 0.85. */
+const springMove = Object.freeze({ stiffness: 504, damping: 38 })
+
+/** A switch with its label after the track, its knob springing across as it travels. */
+export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
+	const travel = createAnimatedValue(props.checked() ? 1 : 0)
+	effect(() => {
+		const on = props.checked()
+		if (reduceMotion()) travel.set(on ? 1 : 0)
+		else travel.spring(on ? 1 : 0, springMove)
+	})
+	return (
+		<Switch
+			checked={props.checked()}
+			onChange={({ checked }) => props.onChange(checked)}
+			class="cursor-pointer flex-row items-center gap-3"
+			trackClass="w-11 cursor-pointer rounded-full border border-border p-0.5 hover:border-foreground/60 hover:brightness-105"
+			trackStyle={{
+				backgroundColor: travel.interpolate({
+					inputRange: [0, 1],
+					outputRange: [token("muted"), token("primary")],
+				}),
+			}}
+			thumbClass="size-5 cursor-pointer rounded-full border-2 border-foreground bg-background hover:brightness-105"
+			thumbStyle={{
+				transform: [{ translateX: travel.interpolate({ inputRange: [0, 1], outputRange: [0, 20] }) }],
+			}}>
+			<Text class="text-foreground">{props.label}</Text>
+		</Switch>
+	)
+}
