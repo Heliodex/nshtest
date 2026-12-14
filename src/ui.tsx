@@ -129,7 +129,8 @@ export const PickerSlider = (props: PickerSliderProps): JSX.Element => (
 		}}
 		class="flex-1 flex-row items-center gap-2"
 		trackClass="h-6 flex-1 justify-center px-2 cursor-pointer transition duration-150 motion-reduce:transition-none"
-		indicatorClass="h-1.5 rounded-full border border-border bg-muted transition-colors duration-150 hover:border-foreground/60"
+		indicatorClass="h-1.5 rounded-full bg-muted transition-colors duration-150 hover:bg-foreground/20"
+		indicatorStyle={{ boxShadow: `inset 0 0 0 1px ${token("border")}` }}
 		rangeClass="rounded-full bg-primary hover:brightness-105"
 		thumbClass="size-5 cursor-pointer rounded-full border-2 border-foreground bg-background transition duration-150 hover:scale-110 hover:brightness-105 active:scale-110 active:brightness-95 data-dragging:scale-110 focus-visible:outline-3 focus-visible:outline-ring/50 motion-reduce:transition-none">
 		<Text class="w-8 text-right text-foreground">{props.value()}</Text>
