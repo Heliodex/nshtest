@@ -176,10 +176,13 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
 					outputRange: [foregroundWash(0.25), token("primary")],
 				}),
 			}}
-			thumbClass="size-5 cursor-pointer rounded-full border-2 border-foreground bg-background hover:brightness-105"
+			thumbClass="size-5 cursor-pointer rounded-full hover:brightness-105"
 			thumbStyle={{
+				backgroundColor: travel.interpolate({
+					inputRange: [0, 1],
+					outputRange: [token("foreground"), token("background")],
+				}),
 				transform: [{ translateX: travel.interpolate({ inputRange: [0, 1], outputRange: [0, 20] }) }],
-				boxShadow: "0 1px 3px rgba(0, 0, 0, 0.35)",
 			}}>
 			<Text class="text-foreground">{props.label}</Text>
 		</Switch>
