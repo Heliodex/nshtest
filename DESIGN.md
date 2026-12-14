@@ -2,13 +2,7 @@
 
 ## Tokens
 
-Semantic theme classes only — no raw colors in presentation code:
-`bg-background`/`text-foreground` (the page), `bg-primary`/`text-primary-foreground`
-(the primary action and the selected filter), `bg-muted`/`text-muted-foreground`
-(secondary fills and captions), `border-border` rules, `border-input` fields,
-`text-destructive`/`border-destructive` for removal, `rounded-(--radius)` corners.
-Type: `text-xl font-semibold` figures, `text-lg` titles, body text, `text-xs`
-captions. Spacing: `p-3`/`p-4` page padding, `gap-2`/`gap-3` component gaps.
+Semantic theme classes only – no raw colors in presentation code: `bg-background`/`text-foreground` (the page), `bg-primary`/`text-primary-foreground` (the primary action and the selected filter), `bg-muted`/`text-muted-foreground` (secondary fills and captions), `border-border` rules, `border-input` fields, `text-destructive`/`border-destructive` for removal, `rounded-(--radius)` corners. Type: `text-xl font-semibold` figures, `text-lg` titles, body text, `text-xs` captions. Spacing: `p-3`/`p-4` page padding, `gap-2`/`gap-3` component gaps.
 
 ## Motion inventory
 
@@ -24,7 +18,4 @@ captions. Spacing: `p-3`/`p-4` page padding, `gap-2`/`gap-3` component gaps.
 
 ## Targets
 
-One shared layout: compact pointer controls on desktop/web, ≥44pt rows and
-buttons for touch, and every control is an `nsh/base` component so the terminal
-backend renders it as cells with its key scheme. The list is virtualized
-(`List` with a key per task) so long lists recycle rows.
+One shared layout: compact pointer controls on desktop/web, ≥44pt rows and buttons for touch, and every control is an `nsh/base` component so the terminal backend renders it as cells with its key scheme. The list is virtualized (`List` with a key per task) so long lists recycle rows.
