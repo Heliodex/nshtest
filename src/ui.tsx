@@ -61,8 +61,16 @@ export const FilterGroup = <T extends string>(props: FilterGroupProps<T>): JSX.E
 	const selected = (): { x: number; y: number; width: number; height: number } =>
 		frames()[index()] ?? { x: 5, y: 5, width: 0, height: 0 }
 	const hovered = signal(-1)
+	const wrapped = (): boolean => {
+		const firstY = frames()[0]?.y ?? 0
+		return frames().some(frame => frame.y > firstY + 1)
+	}
 	return (
-		<View class="flex-row flex-wrap self-start gap-1 rounded-full border border-foreground/30 bg-foreground/10 p-1 max-w-full">
+		<View
+			class={cx(
+				"flex-row flex-wrap self-start gap-1 border border-foreground/30 bg-foreground/10 p-1 max-w-full",
+				wrapped() ? "rounded-(--radius)" : "rounded-full",
+			)}>
 			<View
 				class="rounded-full bg-primary transition-opacity duration-150"
 				classList={{ "opacity-85": hovered() === index() }}
