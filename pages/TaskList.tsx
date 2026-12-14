@@ -58,7 +58,7 @@ export function TaskList(): JSX.Element {
 					{task => (
 						<Button
 							onPress={() => nav.push({ name: "task", id: task().id })}
-							class="flex-row items-center gap-3 rounded-(--radius) p-3 active:bg-muted"
+							class="cursor-pointer flex-row items-center gap-3 rounded-(--radius) p-3 active:bg-muted"
 						>
 							<Text
 								class={
