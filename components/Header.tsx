@@ -10,7 +10,10 @@ export interface HeaderProps {
 export const Header = (props: HeaderProps): JSX.Element => (
 	<View class="flex-row items-center gap-3 border-b border-border p-3">
 		<If when={nav.routes().length > 1}>
-			<Button onPress={() => nav.pop()} class="cursor-pointer active:opacity-60">
+			<Button
+				onPress={() => nav.pop()}
+				class="cursor-pointer transition-opacity hover:opacity-70 active:opacity-60"
+			>
 				<Text class="text-primary">Back</Text>
 			</Button>
 		</If>

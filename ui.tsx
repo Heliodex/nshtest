@@ -28,8 +28,8 @@ export const FilterChip = (props: FilterChipProps): JSX.Element => (
 		onPress={props.onPress}
 		class={
 			props.selected()
-				? "cursor-pointer rounded-full bg-primary px-3 py-1.5 transition-colors"
-				: "cursor-pointer rounded-full bg-muted px-3 py-1.5 transition-colors active:bg-muted/70"
+				? "cursor-pointer rounded-full bg-primary px-3 py-1.5 transition-colors hover:bg-primary/90"
+				: "cursor-pointer rounded-full bg-muted px-3 py-1.5 transition-colors hover:bg-foreground/10 active:bg-muted/70"
 		}
 	>
 		<Text class={props.selected() ? "text-primary-foreground" : "text-foreground"}>{props.label}</Text>
@@ -47,7 +47,7 @@ export const PrimaryButton = (props: PrimaryButtonProps): JSX.Element => (
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
-		class="cursor-pointer rounded-(--radius) bg-primary px-4 py-2 active:opacity-60 disabled:opacity-40"
+		class="cursor-pointer rounded-(--radius) bg-primary px-4 py-2 transition-colors hover:bg-primary/90 active:opacity-60 disabled:opacity-40"
 	>
 		<Text class="text-primary-foreground">{props.label}</Text>
 	</Button>
@@ -64,7 +64,7 @@ export const GhostButton = (props: GhostButtonProps): JSX.Element => (
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
-		class="cursor-pointer rounded-(--radius) border border-border px-4 py-2 active:opacity-60 disabled:opacity-40"
+		class="cursor-pointer rounded-(--radius) border border-border px-4 py-2 transition-colors hover:bg-muted active:opacity-60 disabled:opacity-40"
 	>
 		<Text class="text-foreground">{props.label}</Text>
 	</Button>
@@ -92,9 +92,9 @@ export const PickerSlider = (props: PickerSliderProps): JSX.Element => (
 		}}
 		class="flex-1 flex-row items-center gap-2"
 		trackClass="h-6 flex-1 justify-center px-2 cursor-pointer"
-		indicatorClass="h-1.5 rounded-full border border-border bg-muted"
-		rangeClass="rounded-full bg-primary"
-		thumbClass="size-5 rounded-full border-2 border-foreground bg-background transition duration-150"
+		indicatorClass="h-1.5 rounded-full border border-border bg-muted hover:border-foreground/60"
+		rangeClass="rounded-full bg-primary transition hover:brightness-105"
+		thumbClass="size-5 cursor-pointer rounded-full border-2 border-foreground bg-background transition duration-150 hover:scale-110 hover:brightness-105"
 	>
 		<Text class="w-8 text-right text-foreground">{props.value()}</Text>
 	</Slider>
@@ -112,8 +112,8 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => (
 		checked={props.checked()}
 		onChange={({ checked }) => props.onChange(checked)}
 		class="cursor-pointer flex-row items-center gap-3"
-		trackClass="w-11 cursor-pointer rounded-full border border-border bg-muted p-0.5 transition-colors checked:bg-primary"
-		thumbClass="size-5 cursor-pointer rounded-full border-2 border-foreground bg-background transition-transform checked:translate-x-5"
+		trackClass="w-11 cursor-pointer rounded-full border border-border bg-muted p-0.5 transition-colors checked:bg-primary hover:border-foreground/60 hover:brightness-105"
+		thumbClass="size-5 cursor-pointer rounded-full border-2 border-foreground bg-background transition-transform checked:translate-x-5 hover:scale-110 hover:brightness-105"
 	>
 		<Text class="text-foreground">{props.label}</Text>
 	</Switch>

@@ -47,7 +47,7 @@ export function TaskDetail(props: TaskDetailProps): JSX.Element {
 				</View>
 				<Button
 					onPress={confirmRemove}
-					class="cursor-pointer self-start rounded-(--radius) border border-destructive px-4 py-2 active:opacity-60"
+					class="cursor-pointer self-start rounded-(--radius) border border-destructive px-4 py-2 transition-colors hover:bg-destructive/20 active:opacity-60"
 				>
 					<Text class="text-destructive">Remove</Text>
 				</Button>
