@@ -51,14 +51,14 @@ export const PrimaryButton = (props: PrimaryButtonProps): JSX.Element => (
 	</Button>
 )
 
-export interface GhostButtonProps {
+export interface SecondaryButtonProps {
 	label: string
 	disabled?: () => boolean
 	onPress: () => void
 }
 
 /** A secondary action: bordered, quiet until pressed. */
-export const GhostButton = (props: GhostButtonProps): JSX.Element => (
+export const SecondaryButton = (props: SecondaryButtonProps): JSX.Element => (
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
