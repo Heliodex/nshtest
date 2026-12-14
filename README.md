@@ -6,7 +6,7 @@ A small but complete NSH app: a task list with a detail page, grown from the cou
 - **Task detail** – a done `Switch`, a `Slider` for priority (1-5), and removal behind a confirmation alert.
 - **Counter** – tap adds the slider's step (1-10), plus minus and reset.
 
-State lives in `store.ts` behind functions; pages (`pages/`) own only their transient signals (draft, query, filter). Styled controls are in `ui.tsx` over `nsh/base`; see `DESIGN.md` for tokens and the motion inventory.
+State lives in `src/store.ts` behind functions; pages (`src/pages/`) own only their transient signals (draft, query, filter). Styled controls are in `src/ui.tsx` over `nsh/base`; see `DESIGN.md` for tokens and the motion inventory.
 
 ## Run, check, test
 

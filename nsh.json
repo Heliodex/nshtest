@@ -1,5 +1,6 @@
 {
 	"name": "nshtest",
+	"entry": "src/App.tsx",
 	"id": "com.example.nshtest",
 	"version": "1.0.0",
 	"build": 1
