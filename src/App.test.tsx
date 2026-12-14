@@ -1,8 +1,28 @@
 // The app's flows, with the steps a user takes.
 import { expect, open, test } from "nsh/test"
 
+test("the showcase displays every component and navigates", async (): Promise<void> => {
+	const app = await open("./App.tsx")
+	// Buttons in every variant, and a disabled one that takes no presses.
+	expect(app.texts()).toContain("Danger primary")
+	expect(app.texts()).toContain("Danger secondary")
+	expect(app.enabled("role:button[Primary disabled]")).toBe(false)
+	// The demo input echoes what is typed.
+	await app.scroll("id:showcase-scroll", 500)
+	for (let i = 0; i < 3 && app.value("id:demo-input") !== "hello"; i++) {
+		await app.clear("id:demo-input")
+		await app.type("id:demo-input", "hello")
+	}
+	await app.waitFor("Input: hello")
+	// Navigation reaches the taskboard.
+	await app.press("role:button[Open Taskboard]")
+	await app.waitFor("role:button[Add]")
+})
+
 test("adds a task, and a blank title cannot be added", async (): Promise<void> => {
 	const app = await open("./App.tsx")
+	await app.press("role:button[Open Taskboard]")
+	await app.waitFor("role:button[Add]")
 	// Stats at the top: 3 open, 1 done, 4 total.
 	expect(app.texts()).toContain("3")
 	expect(app.enabled("role:button[Add]")).toBe(false)
@@ -20,6 +40,7 @@ test("adds a task, and a blank title cannot be added", async (): Promise<void> =
 
 test("filters, search and clear done narrow the list", async (): Promise<void> => {
 	const app = await open("./App.tsx")
+	await app.press("role:button[Open Taskboard]")
 	await app.press("role:button[Done]")
 	await app.waitUntil(() => !app.texts().includes("Write the first page"))
 	expect(app.texts()).toContain("Read the coding guides")
@@ -41,6 +62,7 @@ test("filters, search and clear done narrow the list", async (): Promise<void> =
 
 test("a task's switch, priority slider and removal work", async (): Promise<void> => {
 	const app = await open("./App.tsx")
+	await app.press("role:button[Open Taskboard]")
 	await app.press("Write the first page")
 	await app.waitFor("role:switch")
 	// The switch's native view can lag the model on a real platform, so press until it reports checked.
@@ -92,7 +114,7 @@ test("a task's switch, priority slider and removal work", async (): Promise<void
 
 test("the counter adds its slider's step", async (): Promise<void> => {
 	const app = await open("./App.tsx")
-	await app.press("role:button[Counter]")
+	await app.press("role:button[Open Counter]")
 	await app.waitFor("Count: 0")
 	// The tapped button's native view can lag the model on a real platform, so let it settle.
 	await app.wait(250)

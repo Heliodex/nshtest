@@ -1,6 +1,10 @@
 // The navigation stack's state, created once; pages import it to navigate.
 import { createNavStack } from "nsh/base"
 
+export interface ShowcaseRoute {
+	name: "showcase"
+}
+
 export interface TasksRoute {
 	name: "tasks"
 }
@@ -14,6 +18,6 @@ export interface CounterRoute {
 	name: "counter"
 }
 
-export type Route = TasksRoute | TaskRoute | CounterRoute
+export type Route = ShowcaseRoute | TasksRoute | TaskRoute | CounterRoute
 
-export const nav = createNavStack<Route>([{ name: "tasks" }])
+export const nav = createNavStack<Route>([{ name: "showcase" }])

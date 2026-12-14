@@ -4,6 +4,7 @@ import { Window } from "nsh/desktop"
 import { NavStack } from "nsh/base"
 import { nav } from "./nav"
 import { CounterPage } from "./pages/CounterPage"
+import { Showcase } from "./pages/Showcase"
 import { TaskDetail } from "./pages/TaskDetail"
 import { TaskList } from "./pages/TaskList"
 
@@ -12,6 +13,8 @@ const App = (): JSX.Element => (
 		<NavStack state={nav} class="flex-1">
 			{route => {
 				switch (route.name) {
+					case "showcase":
+						return <Showcase />
 					case "tasks":
 						return <TaskList />
 					case "task":

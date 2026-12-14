@@ -1,6 +1,6 @@
 # Taskboard (nshtest)
 
-A small but complete NSH app: a task list with a detail page, grown from the counter example (the counter is still here, on its own page, with a slider for its step).
+A small but complete NSH app: a task list with a detail page, grown from the counter example (the counter is still here, on its own page, with a slider for its step). The main page is a showcase displaying every component in the app's ui layer, from where the taskboard and counter are reachable.
 
 - **Task list** – open/done/total stats, add a task (blank titles can't be submitted), search, All/Open/Done filter chips, clear done, and a virtualized `List` of tappable rows showing priority and status.
 - **Task detail** – a done `Switch`, a `Slider` for priority (1-5), and removal behind a confirmation alert.
