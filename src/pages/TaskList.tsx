@@ -4,7 +4,7 @@ import { Button, Input, NavPage } from "nsh/base"
 import { Header } from "../components/Header"
 import { nav } from "../nav"
 import { addTask, clearDone, doneCount, openCount, type TaskFilter, visibleTasks } from "../store"
-import { FilterChip, foregroundWash, ButtonSecondary, ButtonPrimary, Stat } from "../ui"
+import { FilterGroup, foregroundWash, ButtonSecondary, ButtonPrimary, Stat } from "../ui"
 
 export function TaskList(): JSX.Element {
 	// Transient view state belongs to the page that renders it.
@@ -49,20 +49,15 @@ export function TaskList(): JSX.Element {
 					}}
 				/>
 				<View class="flex-row items-center gap-2">
-					<View class="flex-row gap-1 rounded-full border border-foreground/30 bg-foreground/10 p-1">
-						<FilterChip label="All" selected={() => filter() === "all"} onPress={() => filter.set("all")} />
-						<FilterChip
-							label="Open"
-							selected={() => filter() === "open"}
-							onPress={() => filter.set("open")}
-						/>
-						<FilterChip
-							label="Done"
-							selected={() => filter() === "done"}
-							onPress={() => filter.set("done")}
-						/>
-					</View>
-					<View class="flex-1" />
+					<FilterGroup
+						options={[
+							{ value: "all", label: "All" },
+							{ value: "open", label: "Open" },
+							{ value: "done", label: "Done" },
+						]}
+						value={filter}
+						onChange={value => filter.set(value)}
+					/>
 					<ButtonSecondary label="Clear done" disabled={() => doneCount() === 0} onPress={clearDone} />
 				</View>
 				<List

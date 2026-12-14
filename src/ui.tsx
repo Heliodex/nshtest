@@ -1,6 +1,6 @@
 // The app's styled controls, built on nsh/base's unstyled behavior.
 // Pages compose these; they never style nsh/base controls themselves.
-import { createAnimatedValue, effect, type JSX, reduceMotion, Text, token, View } from "nsh"
+import { createAnimatedValue, effect, type JSX, LayoutAnimation, reduceMotion, Text, token, View } from "nsh"
 import { Button, Slider, Switch } from "nsh/base"
 
 /** Joins class-name parts, dropping the falsy ones a condition left behind. */
@@ -33,25 +33,55 @@ export const Stat = (props: StatProps): JSX.Element => (
 	</View>
 )
 
-export interface FilterChipProps {
+export interface FilterOption<T extends string = string> {
+	value: T
 	label: string
-	selected(): boolean
-	onPress(): void
 }
 
-/** A filter choice inside a segmented track: the selected one is filled with the primary color. */
-export const FilterChip = (props: FilterChipProps): JSX.Element => (
-	<Button
-		onPress={props.onPress}
-		class={cx(
-			"cursor-pointer rounded-full px-3 py-1.5 transition-colors",
-			props.selected() ? "bg-primary hover:bg-primary/90" : "hover:bg-foreground/10 active:bg-foreground/15",
-		)}>
-		<Text class="text-foreground" classList={{ "text-primary-foreground": props.selected() }}>
-			{props.label}
-		</Text>
-	</Button>
-)
+export interface FilterGroupProps<T extends string = string> {
+	options: readonly FilterOption<T>[]
+	value(): T
+	onChange(value: T): void
+}
+
+/** A segmented filter: the primary pill slides to the selected chip. */
+export const FilterGroup = <T extends string>(props: FilterGroupProps<T>): JSX.Element => {
+	const index = (): number =>
+		Math.max(
+			0,
+			props.options.findIndex(option => option.value === props.value()),
+		)
+	const share = (at: number): `${number}%` => `${(at * 100) / props.options.length}%`
+	return (
+		<View class="flex-row flex-1 rounded-full border border-foreground/30 bg-foreground/10">
+			<View
+				class="rounded-full bg-primary"
+				style={{ position: "absolute", top: 0, bottom: 0, left: share(index()), width: share(1) }}
+			/>
+			<Each of={props.options}>
+				{option => (
+					<Button
+						class={cx(
+							"flex-1 cursor-pointer rounded-full px-3 py-1.5 transition-colors",
+							props.value() === option().value
+								? "hover:bg-primary/90"
+								: "hover:bg-foreground/10 active:bg-foreground/15",
+						)}
+						onPress={() => {
+							if (!reduceMotion()) LayoutAnimation.easeInEaseOut()
+							props.onChange(option().value)
+						}}>
+						<Text
+							class="text-foreground"
+							classList={{ "text-primary-foreground": props.value() === option().value }}>
+							{option().label}
+						</Text>
+					</Button>
+				)}
+			</Each>
+		</View>
+	)
+}
 
 export interface ButtonPrimaryProps {
 	label: string
@@ -176,13 +206,13 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
 					outputRange: [foregroundWash(0.25), token("primary")],
 				}),
 			}}
-			thumbClass="size-5 cursor-pointer rounded-full hover:brightness-105"
+			thumbClass="size-4 cursor-pointer rounded-full hover:brightness-105"
 			thumbStyle={{
 				backgroundColor: travel.interpolate({
 					inputRange: [0, 1],
 					outputRange: [token("foreground"), token("background")],
 				}),
-				transform: [{ translateX: travel.interpolate({ inputRange: [0, 1], outputRange: [0, 20] }) }],
+				transform: [{ translateX: travel.interpolate({ inputRange: [0, 1], outputRange: [0, 22] }) }],
 			}}>
 			<Text class="text-foreground">{props.label}</Text>
 		</Switch>

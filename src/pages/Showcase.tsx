@@ -10,7 +10,7 @@ import {
 	ButtonPrimary,
 	ButtonSecondary,
 	DoneSwitch,
-	FilterChip,
+	FilterGroup,
 	foregroundWash,
 	PickerSlider,
 	Stat,
@@ -66,23 +66,15 @@ export function Showcase(): JSX.Element {
 						</View>
 					</Section>
 					<Section title="Filter chips">
-						<View class="flex-row gap-1 self-start rounded-full border border-foreground/30 bg-foreground/10 p-1">
-							<FilterChip
-								label="All"
-								selected={() => filter() === "all"}
-								onPress={() => filter.set("all")}
-							/>
-							<FilterChip
-								label="Open"
-								selected={() => filter() === "open"}
-								onPress={() => filter.set("open")}
-							/>
-							<FilterChip
-								label="Done"
-								selected={() => filter() === "done"}
-								onPress={() => filter.set("done")}
-							/>
-						</View>
+						<FilterGroup
+							options={[
+								{ value: "all", label: "All" },
+								{ value: "open", label: "Open" },
+								{ value: "done", label: "Done" },
+							]}
+							value={filter}
+							onChange={value => filter.set(value)}
+						/>
 					</Section>
 					<Section title="Stats">
 						<View class="flex-row gap-2 rounded-(--radius) border border-border p-3">
