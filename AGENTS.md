@@ -1,7 +1,7 @@
 # Code style guidelines
 
 - Replace em-dashes (—) with en-dashes (–) in text or comments
-	- Use em-dashes only as an explicit empty placeholder value
+    - Use em-dashes only as an explicit empty placeholder value
 - Replace en-dashes (–) with hyphens (-) in numerical or temporal ranges
 
 ## JS
@@ -10,19 +10,19 @@
 - Prefer double quotes over single quotes for strings
 - Prefer string interpolation over concatenation
 - Omit semicolons for separating statements
-	- If required, for example where a statement starts with a parenthesis, see if it can be split up with a constant declaration
-	- If a IIFE is needed, use `void` instead of a semicolon
+    - If required, for example where a statement starts with a parenthesis, see if it can be split up with a constant declaration
+    - If a IIFE is needed, use `void` instead of a semicolon
 - Blocks or conditionals with 1 statement should omit braces
-	- This includes nested blocks, like `if (x) for (const y of z) ...`
+    - This includes nested blocks, like `if (x) for (const y of z) ...`
 - Arrow functions with only a single return expression should omit braces and the return keyword
 - Function declarations should use arrow functions if they have only a single return expression, and standard function declarations otherwise
-	- This also applies for top-level functions
-	- Use `const` to declare arrow function variables
+    - This also applies for top-level functions
+    - Use `const` to declare arrow function variables
 - Use guard statements to reduce nesting everywhere possible
-	- Do this in functions with `return`, and in loops with `continue`
+    - Do this in functions with `return`, and in loops with `continue`
 - Prefer `for (const x of y) ...` over `y.forEach(x => ...)`
 - Prefer `const` over `let`
-	- Avoid `var`
+    - Avoid `var`
 - Use `===` and `!==` over `==` and `!=` except when comparing with null
 - Use Object.freeze() to make objects immutable where possible
 - Omit `void` before function calls, unless this function call is a IIFE
@@ -49,4 +49,4 @@ None of this should conflict with the formatting or linting rules of Biome.
 ## Comments
 
 - Do not hard-wrap. Never split a sentence over multiple lines
-	- If the new line is after a semicolon or is a new sentence, OK
+    - If the new line is after a semicolon or is a new sentence, OK
