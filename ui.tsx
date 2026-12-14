@@ -37,7 +37,9 @@ export const FilterChip = (props: FilterChipProps): JSX.Element => (
 			"cursor-pointer rounded-full px-3 py-1.5 transition-colors",
 			props.selected() ? "bg-primary hover:bg-primary/90" : "bg-muted hover:bg-foreground/10 active:bg-muted/70",
 		)}>
-		<Text class={props.selected() ? "text-primary-foreground" : "text-foreground"}>{props.label}</Text>
+		<Text class="text-foreground" classList={{ "text-primary-foreground": props.selected() }}>
+			{props.label}
+		</Text>
 	</Button>
 )
 

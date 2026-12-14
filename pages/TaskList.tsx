@@ -4,7 +4,7 @@ import { Button, Input, NavPage } from "nsh/base"
 import { Header } from "../components/Header"
 import { nav } from "../nav"
 import { addTask, clearDone, doneCount, openCount, TaskFilter, visibleTasks } from "../store"
-import { cx, FilterChip, SecondaryButton, PrimaryButton, Stat } from "../ui"
+import { FilterChip, SecondaryButton, PrimaryButton, Stat } from "../ui"
 
 export function TaskList(): JSX.Element {
 	// Transient view state belongs to the page that renders it.
@@ -59,18 +59,14 @@ export function TaskList(): JSX.Element {
 							onPress={() => nav.push({ name: "task", id: task().id })}
 							class="cursor-pointer flex-row items-center gap-3 rounded-(--radius) p-3 transition-colors hover:bg-muted active:bg-muted">
 							<Text
-								class={cx(
-									"flex-1",
-									task().done ? "text-muted-foreground line-through" : "text-foreground",
-								)}>
+								class="flex-1 text-foreground"
+								classList={{ "text-muted-foreground": task().done, "line-through": task().done }}>
 								{task().title}
 							</Text>
 							<Text class="text-xs text-muted-foreground">{`Priority ${task().priority}`}</Text>
 							<Text
-								class={cx(
-									"text-xs font-semibold",
-									task().done ? "text-primary" : "text-muted-foreground",
-								)}>
+								class="text-xs font-semibold text-muted-foreground"
+								classList={{ "text-primary": task().done }}>
 								{task().done ? "Done" : "Open"}
 							</Text>
 						</Button>
