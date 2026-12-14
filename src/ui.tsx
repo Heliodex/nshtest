@@ -52,17 +52,18 @@ export const FilterGroup = <T extends string>(props: FilterGroupProps<T>): JSX.E
 		if (current[at]?.x !== x || current[at]?.width !== width)
 			frames.set(current.map((frame, i) => (i === at ? { x, width } : frame)))
 	}
-	const selected = (): { x: number; width: number } => {
-		const at = Math.max(
+	const index = (): number =>
+		Math.max(
 			0,
 			props.options.findIndex(option => option.value === props.value()),
 		)
-		return frames()[at] ?? { x: 5, width: 0 }
-	}
+	const selected = (): { x: number; width: number } => frames()[index()] ?? { x: 5, width: 0 }
+	const hovered = signal(-1)
 	return (
 		<View class="flex-row self-start gap-1 rounded-full border border-foreground/30 bg-foreground/10 p-1">
 			<View
-				class="rounded-full bg-primary"
+				class="rounded-full bg-primary transition-opacity duration-150"
+				classList={{ "opacity-85": hovered() === index() }}
 				style={{ position: "absolute", top: 5, bottom: 5, left: selected().x, width: selected().width }}
 			/>
 			<Each of={props.options}>
@@ -71,9 +72,11 @@ export const FilterGroup = <T extends string>(props: FilterGroupProps<T>): JSX.E
 						class={cx(
 							"cursor-pointer rounded-full px-3 py-1.5 transition-colors",
 							props.value() === option().value
-								? "hover:bg-primary/90"
+								? undefined
 								: "hover:bg-foreground/10 active:bg-foreground/15",
 						)}
+						onMouseEnter={() => hovered.set(at())}
+						onMouseLeave={() => hovered.set(-1)}
 						onLayout={({ bounds }) => record(at(), bounds.origin.x, bounds.size.width)}
 						onPress={() => {
 							if (!reduceMotion())
