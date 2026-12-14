@@ -29,13 +29,13 @@ export interface FilterChipProps {
 	onPress(): void
 }
 
-/** A filter choice: the selected one is filled with the primary color. */
+/** A filter choice inside a segmented track: the selected one is filled with the primary color. */
 export const FilterChip = (props: FilterChipProps): JSX.Element => (
 	<Button
 		onPress={props.onPress}
 		class={cx(
 			"cursor-pointer rounded-full px-3 py-1.5 transition-colors",
-			props.selected() ? "bg-primary hover:bg-primary/90" : "bg-muted hover:bg-foreground/10 active:bg-muted/70",
+			props.selected() ? "bg-primary hover:bg-primary/90" : "hover:bg-foreground/10 active:bg-foreground/15",
 		)}>
 		<Text class="text-foreground" classList={{ "text-primary-foreground": props.selected() }}>
 			{props.label}

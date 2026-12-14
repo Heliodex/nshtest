@@ -41,9 +41,19 @@ export function TaskList(): JSX.Element {
 					class="rounded-(--radius) border border-input px-3 py-2 text-foreground transition-colors hover:border-foreground/40"
 				/>
 				<View class="flex-row items-center gap-2">
-					<FilterChip label="All" selected={() => filter() === "all"} onPress={() => filter.set("all")} />
-					<FilterChip label="Open" selected={() => filter() === "open"} onPress={() => filter.set("open")} />
-					<FilterChip label="Done" selected={() => filter() === "done"} onPress={() => filter.set("done")} />
+					<View class="flex-row gap-1 rounded-full border border-border bg-muted p-1">
+						<FilterChip label="All" selected={() => filter() === "all"} onPress={() => filter.set("all")} />
+						<FilterChip
+							label="Open"
+							selected={() => filter() === "open"}
+							onPress={() => filter.set("open")}
+						/>
+						<FilterChip
+							label="Done"
+							selected={() => filter() === "done"}
+							onPress={() => filter.set("done")}
+						/>
+					</View>
 					<View class="flex-1" />
 					<ButtonSecondary label="Clear done" disabled={() => doneCount() === 0} onPress={clearDone} />
 				</View>
