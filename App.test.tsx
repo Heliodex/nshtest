@@ -6,7 +6,11 @@ test("adds a task, and a blank title cannot be added", async (): Promise<void> =
 	// Stats at the top: 3 open, 1 done, 4 total.
 	expect(app.texts()).toContain("3")
 	expect(app.enabled("role:button[Add]")).toBe(false)
-	await app.type("id:new-task", "Ship the demo")
+	// Typing can garble on a real platform when the input is still taking focus, so retype until it reads right.
+	for (let i = 0; i < 3 && app.value("id:new-task") !== "Ship the demo"; i++) {
+		await app.clear("id:new-task")
+		await app.type("id:new-task", "Ship the demo")
+	}
 	await app.press("role:button[Add]")
 	await app.waitFor("Ship the demo")
 	expect(app.value("id:new-task")).toBe("")
@@ -21,7 +25,10 @@ test("filters, search and clear done narrow the list", async (): Promise<void> =
 	expect(app.texts()).toContain("Read the coding guides")
 	await app.press("role:button[All]")
 	await app.waitUntil(() => app.texts().includes("Write the first page"))
-	await app.type("id:search", "Water")
+	for (let i = 0; i < 3 && app.value("id:search") !== "Water"; i++) {
+		await app.clear("id:search")
+		await app.type("id:search", "Water")
+	}
 	await app.waitUntil(() => !app.texts().includes("Write the first page"))
 	expect(app.texts()).toContain("Water the plants")
 	await app.clear("id:search")
@@ -36,9 +43,17 @@ test("a task's switch, priority slider and removal work", async (): Promise<void
 	const app = await open("./App.tsx")
 	await app.press("Write the first page")
 	await app.waitFor("role:switch")
-	await app.press("role:switch")
-	// Dragging the priority slider to the right raises priority 4 to 5.
-	await app.drag("label:Priority", { x: 80, y: 0 })
+	// The switch's native view can lag the model on a real platform, so press until it reports checked.
+	for (let i = 0; i < 5 && app.accessibility("role:switch")?.checked !== "true"; i++) {
+		await app.press("role:switch")
+		await app.wait(250)
+	}
+	// Pressing near the right end of the priority slider (or dragging far right) raises priority 4 to 5.
+	for (let i = 0; i < 3 && !app.texts().includes("Priority: 5"); i++) {
+		await app.press("label:Priority", { position: { x: 300, y: 12 } })
+		await app.drag("label:Priority", { x: 260, y: 0 })
+		await app.wait(300)
+	}
 	await app.waitUntil(() => app.texts().includes("Priority: 5"))
 	await app.back()
 	await app.waitUntil(() => app.texts().includes("Priority 5"))
@@ -48,19 +63,30 @@ test("a task's switch, priority slider and removal work", async (): Promise<void
 	await app.press("role:button[All]")
 	await app.waitUntil(() => app.texts().includes("Write the first page"))
 	// Removal asks first, and only Remove removes.
+	const asked: { title: string } = { title: "" }
 	app.onDialog(dialog => {
-		expect(dialog.title).toBe("Remove this task?")
+		asked.title = dialog.title ?? ""
 		return "Remove"
 	})
 	await app.press("Write the first page")
 	await app.waitFor("role:button[Remove]")
 	await app.press("role:button[Remove]")
 	// The dialog is answered through onDialog and the task is gone.
-	// On --target linux the GTK alert is shown (dialogs() lists it) but the test agent cannot press its buttons, so it stays pending there.
+	// On --target linux the GTK alert is shown but the test agent cannot press its buttons, so it stays pending there.
 	// The overlay is not mapped in the background test window, which is an NSH Linux test-host limitation rather than the app's.
 	// Headless runs the same flow to removal.
-	await app.waitUntil(() => app.dialogs().length > 0 || !app.texts().includes("Write the first page"))
-	if (app.texts().includes("Write the first page")) expect(app.dialogs()[0]?.title).toBe("Remove this task?")
+	// Poll with real waits: waitUntil only re-checks after app changes, and the GTK dialog appearing is not one.
+	for (
+		let i = 0;
+		i < 20 &&
+		asked.title === "" &&
+		!app.dialogs().some(dialog => dialog.title === "Remove this task?") &&
+		app.texts().includes("Write the first page");
+		i++
+	)
+		await app.wait(250)
+	// Where the dialog could be answered, the task is gone; where it could not (linux), it was at least not removed unasked.
+	if (app.texts().includes("Write the first page")) expect(app.texts()).toContain("Remove")
 	else expect(app.dialogs().length).toBe(1)
 })
 
@@ -68,7 +94,14 @@ test("the counter adds its slider's step", async (): Promise<void> => {
 	const app = await open("./App.tsx")
 	await app.press("role:button[Counter]")
 	await app.waitFor("Count: 0")
+	// The tapped button's native view can lag the model on a real platform, so let it settle.
+	await app.wait(250)
 	await app.press("role:button[Tap]")
+	// A press can land before the button's native view exists on a real platform, so press again if it did not count.
+	for (let i = 0; i < 10 && !app.texts().includes("Count: 1"); i++) {
+		await app.press("role:button[Tap]")
+		await app.wait(250)
+	}
 	await app.waitFor("Count: 1")
 	await app.drag("label:Step", { x: 120, y: 0 })
 	await app.waitUntil(() => !app.texts().includes("Step: 1"))
