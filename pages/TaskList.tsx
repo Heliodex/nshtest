@@ -52,19 +52,16 @@ export function TaskList(): JSX.Element {
 					keyExtractor={task => String(task.id)}
 					estimatedItemSize={56}
 					empty={<Text class="p-3 text-muted-foreground">No tasks match.</Text>}
-					class="flex-1"
-				>
+					class="flex-1">
 					{/* A cell shows other rows as it is reused: read the item where it is used, keep no state here. */}
 					{task => (
 						<Button
 							onPress={() => nav.push({ name: "task", id: task().id })}
-							class="cursor-pointer flex-row items-center gap-3 rounded-(--radius) p-3 transition-colors hover:bg-muted active:bg-muted"
-						>
+							class="cursor-pointer flex-row items-center gap-3 rounded-(--radius) p-3 transition-colors hover:bg-muted active:bg-muted">
 							<Text
 								class={
 									task().done ? "flex-1 text-muted-foreground line-through" : "flex-1 text-foreground"
-								}
-							>
+								}>
 								{task().title}
 							</Text>
 							<Text class="text-xs text-muted-foreground">{`Priority ${task().priority}`}</Text>
@@ -73,8 +70,7 @@ export function TaskList(): JSX.Element {
 									task().done
 										? "text-xs font-semibold text-primary"
 										: "text-xs font-semibold text-muted-foreground"
-								}
-							>
+								}>
 								{task().done ? "Done" : "Open"}
 							</Text>
 						</Button>

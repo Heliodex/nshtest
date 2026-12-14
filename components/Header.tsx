@@ -12,8 +12,7 @@ export const Header = (props: HeaderProps): JSX.Element => (
 		<If when={nav.routes().length > 1}>
 			<Button
 				onPress={() => nav.pop()}
-				class="cursor-pointer transition-opacity hover:opacity-70 active:opacity-60"
-			>
+				class="cursor-pointer transition-opacity hover:opacity-70 active:opacity-60">
 				<Text class="text-primary">Back</Text>
 			</Button>
 		</If>
