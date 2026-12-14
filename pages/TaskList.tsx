@@ -38,6 +38,7 @@ export function TaskList() {
 						onChange={({ value }) => draft.set(value)}
 						onSubmit={submit}
 						placeholder="New task"
+						testID="new-task"
 						class="flex-1 rounded-(--radius) border border-input px-3 py-2 text-foreground"
 					/>
 					<PrimaryButton
@@ -50,6 +51,7 @@ export function TaskList() {
 					value={query()}
 					onChange={({ value }) => query.set(value)}
 					placeholder="Search tasks"
+					testID="search"
 					class="rounded-(--radius) border border-input px-3 py-2 text-foreground"
 				/>
 				<View class="flex-row items-center gap-2">
