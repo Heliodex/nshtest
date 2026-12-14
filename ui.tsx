@@ -4,7 +4,7 @@ import { Text, View } from "nsh"
 import { Button, Slider, Switch } from "nsh/base"
 
 /** A headline figure with its caption, in one line each so tests can read them. */
-export function Stat(props: { value: () => number, label: string }) {
+export function Stat(props: { value: () => number; label: string }) {
 	return (
 		<View class="flex-1 items-center gap-0.5">
 			<Text class="text-xl font-semibold text-foreground">{props.value()}</Text>
@@ -14,7 +14,7 @@ export function Stat(props: { value: () => number, label: string }) {
 }
 
 /** A filter choice: the selected one is filled with the primary color. */
-export function FilterChip(props: { label: string, selected: () => boolean, onPress: () => void }) {
+export function FilterChip(props: { label: string; selected: () => boolean; onPress: () => void }) {
 	return (
 		<Button
 			onPress={props.onPress}
@@ -30,11 +30,7 @@ export function FilterChip(props: { label: string, selected: () => boolean, onPr
 }
 
 /** The one primary action of a section. */
-export function PrimaryButton(props: {
-	label: string
-	disabled?: () => boolean
-	onPress: () => void
-}) {
+export function PrimaryButton(props: { label: string; disabled?: () => boolean; onPress: () => void }) {
 	return (
 		<Button
 			disabled={props.disabled ? props.disabled() : undefined}
@@ -47,11 +43,7 @@ export function PrimaryButton(props: {
 }
 
 /** A secondary action: bordered, quiet until pressed. */
-export function GhostButton(props: {
-	label: string
-	disabled?: () => boolean
-	onPress: () => void
-}) {
+export function GhostButton(props: { label: string; disabled?: () => boolean; onPress: () => void }) {
 	return (
 		<Button
 			disabled={props.disabled ? props.disabled() : undefined}
@@ -86,7 +78,7 @@ export function PickerSlider(props: {
 			trackClass="h-6 flex-1 justify-center px-2 cursor-pointer"
 			indicatorClass="h-1.5 rounded-full border border-border bg-muted"
 			rangeClass="rounded-full bg-primary"
-			thumbClass="size-4 rounded-full border border-border bg-background transition duration-150"
+			thumbClass="size-5 rounded-full border-2 border-foreground bg-background transition duration-150"
 		>
 			<Text class="w-8 text-right text-foreground">{props.value()}</Text>
 		</Slider>
@@ -94,18 +86,14 @@ export function PickerSlider(props: {
 }
 
 /** A switch with its label after the track, sliding with a transition. */
-export function DoneSwitch(props: {
-	checked: () => boolean
-	label: string
-	onChange: (checked: boolean) => void
-}) {
+export function DoneSwitch(props: { checked: () => boolean; label: string; onChange: (checked: boolean) => void }) {
 	return (
 		<Switch
 			checked={props.checked()}
 			onChange={({ checked }) => props.onChange(checked)}
 			class="flex-row items-center gap-3"
 			trackClass="w-11 rounded-full border border-border bg-muted p-0.5 transition-colors checked:bg-primary"
-			thumbClass="size-5 rounded-full border border-border bg-background transition-transform checked:translate-x-5"
+			thumbClass="size-5 rounded-full border-2 border-foreground bg-background transition-transform checked:translate-x-5"
 		>
 			<Text class="text-foreground">{props.label}</Text>
 		</Switch>
