@@ -7,6 +7,16 @@ test("the showcase displays every component and navigates", async (): Promise<vo
 	expect(app.texts()).toContain("Danger primary")
 	expect(app.texts()).toContain("Danger secondary")
 	expect(app.enabled("role:button[Primary disabled]")).toBe(false)
+	// The demo dialog opens, and confirming or cancelling reports back.
+	// Its Delete and Cancel are the second buttons of those names (the joined buttons are the first).
+	await app.press("role:button[Open dialog]")
+	await app.waitFor("Delete this item?")
+	await app.press("role:button[Delete] >> nth=1")
+	await app.waitUntil(() => app.texts().includes("Dialog: deleted"))
+	await app.press("role:button[Open dialog]")
+	await app.waitFor("Delete this item?")
+	await app.press("role:button[Cancel] >> nth=1")
+	await app.waitUntil(() => app.texts().includes("Dialog: cancelled"))
 	// The demo input echoes what is typed.
 	await app.scroll("id:showcase-scroll", 500)
 	for (let i = 0; i < 3 && app.value("id:demo-input") !== "hello"; i++) {

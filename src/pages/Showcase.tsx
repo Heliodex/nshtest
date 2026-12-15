@@ -9,6 +9,7 @@ import {
 	ButtonDangerSecondary,
 	ButtonPrimary,
 	ButtonSecondary,
+	ConfirmDialog,
 	DoneSwitch,
 	FilterGroup,
 	PickerCheckbox,
@@ -44,6 +45,12 @@ export function Showcase(): JSX.Element {
 		(checked: boolean): void => {
 			checks.set(checked ? [...checks(), label] : checks().filter(item => item !== label))
 		}
+	const dialogOpen = signal(false)
+	const dialogAnswer = signal("")
+	const closeDialog = (answer: string) => (): void => {
+		dialogOpen.set(false)
+		dialogAnswer.set(answer)
+	}
 	return (
 		<NavPage title="UI Demo" header={<Header title="UI Demo" />}>
 			<Scroll class="flex-1" testID="showcase-scroll">
@@ -75,6 +82,12 @@ export function Showcase(): JSX.Element {
 								onPress={() => undefined}
 							/>
 						</View>
+					</Section>
+					<Section title="Dialog">
+						<View class="self-start">
+							<ButtonSecondary label="Open dialog" onPress={() => dialogOpen.set(true)} />
+						</View>
+						<Text class="text-xs text-muted-foreground">{`Dialog: ${dialogAnswer()}`}</Text>
 					</Section>
 					<Section title="Filter chips">
 						<FilterGroup
@@ -251,6 +264,14 @@ export function Showcase(): JSX.Element {
 					</Section>
 				</View>
 			</Scroll>
+			<ConfirmDialog
+				open={dialogOpen}
+				title="Delete this item?"
+				confirmLabel="Delete"
+				cancelLabel="Cancel"
+				onConfirm={closeDialog("deleted")}
+				onCancel={closeDialog("cancelled")}
+			/>
 		</NavPage>
 	)
 }
