@@ -10,16 +10,6 @@ export const cx = (...parts: (string | false | undefined)[]): string => parts.fi
 const buttonBaseClass =
 	"cursor-pointer rounded-(--radius) px-4 py-2 transition-colors active:opacity-60 disabled:opacity-40"
 
-/** The foreground token at an opacity, as a wash over the page background. */
-export function foregroundWash(opacity: number): string {
-	const foreground = token("foreground")
-	if (!foreground.startsWith("#") || foreground.length < 7) return token("muted")
-	const alpha = Math.round(opacity * 255)
-		.toString(16)
-		.padStart(2, "0")
-	return `${foreground.slice(0, 7)}${alpha}`
-}
-
 export interface StatProps {
 	value(): number
 	label: string
@@ -229,7 +219,7 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
 			trackStyle={{
 				backgroundColor: travel.interpolate({
 					inputRange: [0, 1],
-					outputRange: [foregroundWash(0.25), token("primary")],
+					outputRange: [token("muted"), token("primary")],
 				}),
 			}}
 			thumbClass="size-4 cursor-pointer rounded-full hover:brightness-105"
@@ -266,9 +256,9 @@ export const PickerSelect = <T extends string>(props: PickerSelectProps<T>): JSX
 			}}
 			trigger={
 				<View
-					class="flex-1 cursor-pointer flex-row items-center justify-between gap-2 rounded-(--radius) border border-foreground/30 px-3 py-2"
+					class="h-10 w-full cursor-pointer flex-row items-center justify-between gap-2 rounded-(--radius) border border-foreground/30 px-3 py-2"
 					style={{
-						backgroundColor: foregroundWash(0.25),
+						backgroundColor: token("muted"),
 						boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)",
 					}}>
 					<Text class="text-foreground">{title()}</Text>
@@ -276,8 +266,12 @@ export const PickerSelect = <T extends string>(props: PickerSelectProps<T>): JSX
 				</View>
 			}
 			popupClass="rounded-(--radius) border border-foreground/30 bg-popover p-1"
-			itemClass="cursor-pointer rounded-(--radius) px-3 py-2 text-foreground transition-colors hover:bg-foreground/10 focus:bg-foreground/10 selected:bg-primary selected:text-primary-foreground selected:hover:bg-primary focus:selected:bg-primary focus:selected:text-primary-foreground"
-			renderItem={item => <Text class="cursor-pointer">{item.title}</Text>}
+			itemClass="cursor-pointer rounded-(--radius) text-foreground transition-colors hover:bg-foreground/10 focus:bg-foreground/10 selected:bg-primary selected:text-primary-foreground selected:hover:bg-primary focus:selected:bg-primary focus:selected:text-primary-foreground"
+			renderItem={item => (
+				<View class="flex-1 cursor-pointer px-3 py-2">
+					<Text class="cursor-pointer">{item.title}</Text>
+				</View>
+			)}
 		/>
 	)
 }

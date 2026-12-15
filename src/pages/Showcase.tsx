@@ -1,5 +1,5 @@
 // The main page: every component in the app's ui layer, displayed for experimenting with the design.
-import { type JSX, List, Scroll, signal, Text, View } from "nsh"
+import { type JSX, List, Scroll, signal, Text, token, View } from "nsh"
 import { Button, Input, NavPage } from "nsh/base"
 import { Header } from "../components/Header"
 import { nav } from "../nav"
@@ -11,7 +11,6 @@ import {
 	ButtonSecondary,
 	DoneSwitch,
 	FilterGroup,
-	foregroundWash,
 	PickerCheckbox,
 	PickerSelect,
 	PickerSlider,
@@ -24,7 +23,7 @@ export interface SectionProps {
 }
 
 const Section = (props: SectionProps): JSX.Element => (
-	<View class="gap-2">
+	<View class="flex-1 basis-80 gap-2">
 		<Text class="text-base font-semibold text-foreground">{props.title}</Text>
 		{props.children}
 	</View>
@@ -48,7 +47,7 @@ export function Showcase(): JSX.Element {
 	return (
 		<NavPage title="UI Demo" header={<Header title="UI Demo" />}>
 			<Scroll class="flex-1" testID="showcase-scroll">
-				<View class="gap-5 p-4 pb-[env(safe-area-inset-bottom)]">
+				<View class="flex-row flex-wrap items-start gap-5 p-4 pb-[env(safe-area-inset-bottom)]">
 					<Section title="Buttons">
 						<View class="flex-row flex-wrap gap-2">
 							<ButtonPrimary label="Primary" onPress={() => undefined} />
@@ -122,7 +121,7 @@ export function Showcase(): JSX.Element {
 							testID="demo-input"
 							class="rounded-(--radius) border border-foreground/30 px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
 							style={{
-								backgroundColor: foregroundWash(0.25),
+								backgroundColor: token("muted"),
 								boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)",
 							}}
 						/>

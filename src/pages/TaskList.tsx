@@ -1,10 +1,10 @@
 // The task list page: counts, a draft input, search, filters and a virtualized list.
-import { type JSX, List, signal, Text, View } from "nsh"
+import { type JSX, List, signal, Text, token, View } from "nsh"
 import { Button, Input, NavPage } from "nsh/base"
 import { Header } from "../components/Header"
 import { nav } from "../nav"
 import { addTask, clearDone, doneCount, openCount, type TaskFilter, visibleTasks } from "../store"
-import { FilterGroup, foregroundWash, ButtonSecondary, ButtonPrimary, Stat } from "../ui"
+import { FilterGroup, ButtonSecondary, ButtonPrimary, Stat } from "../ui"
 
 export function TaskList(): JSX.Element {
 	// Transient view state belongs to the page that renders it.
@@ -31,7 +31,7 @@ export function TaskList(): JSX.Element {
 						testID="new-task"
 						class="flex-1 rounded-(--radius) border border-foreground/30 px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
 						style={{
-							backgroundColor: foregroundWash(0.25),
+							backgroundColor: token("muted"),
 							boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)",
 						}}
 					/>
@@ -44,7 +44,7 @@ export function TaskList(): JSX.Element {
 					testID="search"
 					class="rounded-(--radius) border border-foreground/30 px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
 					style={{
-						backgroundColor: foregroundWash(0.25),
+						backgroundColor: token("muted"),
 						boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)",
 					}}
 				/>
