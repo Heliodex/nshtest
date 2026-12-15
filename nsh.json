@@ -7,9 +7,9 @@
 	"tailwind": {
 		"shadow": {
 			"raised": "0 3px 6px rgba(0, 0, 0, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(0, 0, 0, 0.22)",
-			"pressed": "inset 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 -2px 4px rgba(255, 255, 255, 0.15)",
+			"pressed": "0 1px 2px rgba(0, 0, 0, 0.12), inset 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 -2px 4px rgba(255, 255, 255, 0.15)",
 			"raised-danger": "0 3px 6px rgba(0, 0, 0, 0.28), inset 0 2px 3px rgba(255, 90, 90, 0.5), inset 0 -2px 0 rgba(120, 10, 10, 0.3)",
-			"pressed-danger": "inset 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 -2px 4px rgba(255, 90, 90, 0.18)",
+			"pressed-danger": "0 1px 2px rgba(0, 0, 0, 0.12), inset 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 -2px 4px rgba(255, 90, 90, 0.18)",
 			"sunken": "inset 0 3px 6px rgba(0, 0, 0, 0.3), inset 0 -2px 3px rgba(255, 255, 255, 0.16)",
 			"floating": "0 12px 32px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.2)"
 		}

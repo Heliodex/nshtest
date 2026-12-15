@@ -315,14 +315,14 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
 			accessibilityLabel={props.accessibilityLabel}
 			onChange={({ checked }) => props.onChange(checked)}
 			class="cursor-pointer flex-row items-center gap-3"
-			trackClass="w-11 cursor-pointer rounded-full border border-foreground/50 p-0.5 transition-colors hover:border-foreground/80"
+			trackClass="w-11 cursor-pointer rounded-full border border-foreground/50 p-0.5 transition duration-100 hover:border-foreground/80 hover:brightness-110"
 			trackStyle={{
 				backgroundColor: travel.interpolate({
 					inputRange: [0, 1],
 					outputRange: [token("muted"), token("primary")],
 				}),
 			}}
-			thumbClass="size-4 cursor-pointer rounded-full transition duration-100 hover:outline-2 hover:outline-ring/70 motion-reduce:transition-none"
+			thumbClass="size-4 cursor-pointer rounded-full"
 			thumbStyle={{
 				backgroundColor: travel.interpolate({
 					inputRange: [0, 1],
