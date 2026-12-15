@@ -27,4 +27,8 @@ const App = (): JSX.Element => (
 	</View>
 )
 
-mount(() => <Window id="main">{App}</Window>)
+mount(() => (
+	<Window id="main" titleBar={{ style: "hidden" }}>
+		{App}
+	</Window>
+))
