@@ -17,7 +17,7 @@ export function TaskList(): JSX.Element {
 	return (
 		<NavPage title="Taskboard" header={<Header title="Taskboard" />}>
 			<View class="flex-1 gap-3 p-4 pb-[env(safe-area-inset-bottom)]">
-				<View class="flex-row gap-2 rounded-(--radius) border border-border p-3">
+				<View class="flex-row gap-2 rounded-(--radius) border border-border p-3 shadow-sm">
 					<Stat value={openCount} label="open" />
 					<Stat value={doneCount} label="done" />
 					<Stat value={() => openCount() + doneCount()} label="total" />
@@ -32,7 +32,7 @@ export function TaskList(): JSX.Element {
 						class="flex-1 rounded-(--radius) border border-foreground/30 px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
 						style={{
 							backgroundColor: token("muted"),
-							boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)",
+							boxShadow: "0 1px 2px rgba(0, 0, 0, 0.06), inset 0 1px 2px rgba(0, 0, 0, 0.18)",
 						}}
 					/>
 					<ButtonPrimary label="Add" disabled={() => !draft().trim()} onPress={submit} />
@@ -45,7 +45,7 @@ export function TaskList(): JSX.Element {
 					class="rounded-(--radius) border border-foreground/30 px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
 					style={{
 						backgroundColor: token("muted"),
-						boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)",
+						boxShadow: "0 1px 2px rgba(0, 0, 0, 0.06), inset 0 1px 2px rgba(0, 0, 0, 0.18)",
 					}}
 				/>
 				<View class="flex-row items-center gap-2">
