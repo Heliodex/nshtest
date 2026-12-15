@@ -1,10 +1,10 @@
-// A task's page: a controlled switch, a priority slider, and a system alert before a removal that cannot be undone.
-import { type JSX, Text, View } from "nsh"
-import { AlertDialog, NavPage } from "nsh/base"
+// A task's page: a controlled switch, a priority slider, and a confirmation before a removal that cannot be undone.
+import { type JSX, signal, Text, View } from "nsh"
+import { NavPage } from "nsh/base"
 import { Header } from "../components/Header"
 import { nav } from "../nav"
 import { removeTask, setTaskDone, setTaskPriority, taskById, type Task } from "../store"
-import { ButtonDangerSecondary, DoneSwitch, PickerSlider } from "../ui"
+import { ButtonDangerSecondary, ConfirmDialog, DoneSwitch, PickerSlider } from "../ui"
 
 export interface TaskDetailProps {
 	id: number
@@ -13,15 +13,10 @@ export interface TaskDetailProps {
 export function TaskDetail(props: TaskDetailProps): JSX.Element {
 	// A closure, so the task is read where it is used and follows the store.
 	const task = (): Task | undefined => taskById(props.id)
-	const confirmRemove = async (): Promise<void> => {
-		const { action } = await AlertDialog.show({
-			title: "Remove this task?",
-			actions: [
-				{ id: "cancel", label: "Cancel", role: "cancel" },
-				{ id: "remove", label: "Remove", role: "destructive" },
-			],
-		})
-		if (action !== "remove") return
+	const confirming = signal(false)
+	const cancelRemove = (): void => confirming.set(false)
+	const remove = (): void => {
+		confirming.set(false)
 		nav.pop()
 		removeTask(props.id)
 	}
@@ -46,8 +41,16 @@ export function TaskDetail(props: TaskDetailProps): JSX.Element {
 					<Text class="text-xs text-muted-foreground">1 is someday, 5 is today.</Text>
 				</View>
 				<View class="self-start">
-					<ButtonDangerSecondary label="Remove" onPress={confirmRemove} />
+					<ButtonDangerSecondary label="Remove" onPress={() => confirming.set(true)} />
 				</View>
+				<ConfirmDialog
+					open={confirming}
+					title="Remove this task?"
+					confirmLabel="Remove"
+					cancelLabel="Cancel"
+					onConfirm={remove}
+					onCancel={cancelRemove}
+				/>
 			</View>
 		</NavPage>
 	)

@@ -163,6 +163,37 @@ export const ButtonDangerSecondary = (props: ButtonDangerSecondaryProps): JSX.El
 	</Button>
 )
 
+export interface ConfirmDialogProps {
+	open(): boolean
+	title: string
+	confirmLabel: string
+	cancelLabel: string
+	onConfirm(): void
+	onCancel(): void
+}
+
+/** A confirmation drawn in the window's own tree (not a native alert, whose buttons take no styles), so its buttons keep the pointer cursor and hover of the app's other buttons; a press on the backdrop cancels. */
+export const ConfirmDialog = (props: ConfirmDialogProps): JSX.Element => (
+	<If when={props.open()}>
+		<View
+			class="items-center justify-center p-4"
+			style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}>
+			<View
+				class="bg-black/50"
+				style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
+				onPress={props.onCancel}
+			/>
+			<View class="w-full max-w-sm gap-4 rounded-(--radius) border border-border bg-popover p-5">
+				<Text class="text-base font-semibold text-foreground">{props.title}</Text>
+				<View class="flex-row justify-end gap-2">
+					<ButtonSecondary label={props.cancelLabel} onPress={props.onCancel} />
+					<ButtonDangerPrimary label={props.confirmLabel} onPress={props.onConfirm} />
+				</View>
+			</View>
+		</View>
+	</If>
+)
+
 export interface PickerSliderProps {
 	value(): number
 	min: number

@@ -120,32 +120,20 @@ test("a task's switch, priority slider and removal work", async (): Promise<void
 	await app.waitUntil(() => !app.texts().includes("Write the first page"))
 	await app.press("role:button[All]")
 	await app.waitUntil(() => app.texts().includes("Write the first page"))
-	// Removal asks first, and only Remove removes.
-	const asked: { title: string } = { title: "" }
-	app.onDialog(dialog => {
-		asked.title = dialog.title ?? ""
-		return "Remove"
-	})
+	// Removal asks first, and only confirming removes.
 	await app.press("Write the first page")
 	await app.waitFor("role:button[Remove]")
 	await app.press("role:button[Remove]")
-	// The dialog is answered through onDialog and the task is gone.
-	// On --target linux the GTK alert is shown but the test agent cannot press its buttons, so it stays pending there.
-	// The overlay is not mapped in the background test window, which is an NSH Linux test-host limitation rather than the app's.
-	// Headless runs the same flow to removal.
-	// Poll with real waits: waitUntil only re-checks after app changes, and the GTK dialog appearing is not one.
-	for (
-		let i = 0;
-		i < 20 &&
-		asked.title === "" &&
-		!app.dialogs().some(dialog => dialog.title === "Remove this task?") &&
-		app.texts().includes("Write the first page");
-		i++
-	)
-		await app.wait(250)
-	// Where the dialog could be answered, the task is gone; where it could not (linux), it was at least not removed unasked.
-	if (app.texts().includes("Write the first page")) expect(app.texts()).toContain("Remove")
-	else expect(app.dialogs().length).toBe(1)
+	await app.waitFor("Remove this task?")
+	// Cancelling keeps the task.
+	await app.press("role:button[Cancel]")
+	await app.waitUntil(() => !app.texts().includes("Remove this task?"))
+	expect(app.texts()).toContain("Write the first page")
+	// Ask again and confirm: the dialog's Remove is the second one.
+	await app.press("role:button[Remove]")
+	await app.waitFor("Remove this task?")
+	await app.press("role:button[Remove] >> nth=1")
+	await app.waitUntil(() => !app.texts().includes("Write the first page"))
 })
 
 test("the counter adds its slider's step", async (): Promise<void> => {
