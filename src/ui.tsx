@@ -315,7 +315,7 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
 			accessibilityLabel={props.accessibilityLabel}
 			onChange={({ checked }) => props.onChange(checked)}
 			class="cursor-pointer flex-row items-center gap-3"
-			trackClass="w-11 cursor-pointer rounded-full border border-foreground/50 p-0.5 transition duration-100 hover:border-foreground/80 hover:brightness-110"
+			trackClass="w-11 cursor-pointer rounded-full border border-foreground/50 p-0.5 transition duration-200 hover:border-foreground/80 hover:brightness-110"
 			trackStyle={{
 				backgroundColor: travel.interpolate({
 					inputRange: [0, 1],
@@ -407,7 +407,7 @@ export const PickerCheckbox = (props: PickerCheckboxProps): JSX.Element => (
 		indeterminate={props.checked() === "indeterminate"}
 		onChange={({ checked }) => props.onChange(checked)}
 		class="flex-row cursor-pointer items-center gap-3"
-		indicatorClass="size-5 rounded-md border border-foreground/40 bg-background shadow-raised transition-colors duration-150 hover:border-foreground/60 checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary"
+		indicatorClass="size-5 rounded-md border border-foreground/40 bg-background shadow-sm transition duration-150 hover:border-foreground/70 hover:brightness-110 checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary"
 		indicator={<CheckboxMark state={props.checked} />}>
 		<Text class="text-foreground">{props.label}</Text>
 	</Checkbox>
