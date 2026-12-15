@@ -101,7 +101,7 @@ export function Showcase(): JSX.Element {
 						/>
 					</Section>
 					<Section title="Stats">
-						<View class="flex-row gap-2 rounded-(--radius) border border-border p-3 shadow-sm">
+						<View class="flex-row gap-2 rounded-(--radius) border border-border p-3 shadow-md">
 							<Stat value={openCount} label="open" />
 							<Stat value={doneCount} label="done" />
 							<Stat value={() => openCount() + doneCount()} label="total" />
@@ -115,7 +115,7 @@ export function Showcase(): JSX.Element {
 						/>
 					</Section>
 					<Section title="Slider">
-						<View class="flex-row items-center gap-3 rounded-(--radius) border border-border p-3 shadow-sm">
+						<View class="flex-row items-center gap-3 rounded-(--radius) border border-border p-3 shadow-md">
 							<Text class="text-foreground">Level</Text>
 							<PickerSlider
 								value={level}
@@ -135,7 +135,7 @@ export function Showcase(): JSX.Element {
 							class="rounded-(--radius) border border-foreground/30 px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
 							style={{
 								backgroundColor: token("muted"),
-								boxShadow: "0 1px 2px rgba(0, 0, 0, 0.06), inset 0 1px 2px rgba(0, 0, 0, 0.18)",
+								boxShadow: "0 1px 2px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(0, 0, 0, 0.22)",
 							}}
 						/>
 						<Text class="text-xs text-muted-foreground">{`Input: ${draft()}`}</Text>

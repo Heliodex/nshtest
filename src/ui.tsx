@@ -8,7 +8,7 @@ export const cx = (...parts: (string | false | undefined)[]): string => parts.fi
 
 /** The shape every button in the app shares; variants add only their colors. Buttons sit raised on a small shadow that flattens as they are pressed or disabled. */
 const buttonBaseClass =
-	"cursor-pointer rounded-(--radius) px-4 py-2 shadow-sm transition active:opacity-60 active:shadow-none disabled:opacity-40 disabled:shadow-none"
+	"cursor-pointer rounded-(--radius) px-4 py-2 shadow-md transition active:opacity-60 active:shadow-none disabled:opacity-40 disabled:shadow-none"
 
 export interface StatProps {
 	value(): number
@@ -54,9 +54,9 @@ export const FilterGroup = <T extends string>(props: FilterGroupProps<T>): JSX.E
 	return (
 		<View
 			class="flex-row flex-wrap self-start gap-1 rounded-[20px] border border-foreground/30 bg-foreground/10 p-1 max-w-full"
-			style={{ boxShadow: "inset 0 1px 3px rgba(0, 0, 0, 0.12)" }}>
+			style={{ boxShadow: "inset 0 1px 3px rgba(0, 0, 0, 0.2)" }}>
 			<View
-				class="rounded-full bg-primary shadow-sm transition-opacity duration-150"
+				class="rounded-full bg-primary shadow-md transition-opacity duration-150"
 				classList={{ "opacity-85": hovered() === index() }}
 				style={{
 					position: "absolute",
@@ -109,8 +109,12 @@ export const ButtonPrimary = (props: ButtonPrimaryProps): JSX.Element => (
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
-		class={cx(buttonBaseClass, "bg-primary hover:bg-primary/90", props.class)}>
-		<Text class="text-primary-foreground">{props.label}</Text>
+		class={cx(
+			buttonBaseClass,
+			"bg-primary hover:bg-primary/90 dark:bg-[#404040] dark:hover:bg-[#525252]",
+			props.class,
+		)}>
+		<Text class="text-primary-foreground dark:text-white">{props.label}</Text>
 	</Button>
 )
 
@@ -126,7 +130,7 @@ export const ButtonSecondary = (props: ButtonSecondaryProps): JSX.Element => (
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
-		class={cx(buttonBaseClass, "border border-border hover:bg-muted", props.class)}>
+		class={cx(buttonBaseClass, "border border-foreground/25 bg-muted hover:bg-foreground/10", props.class)}>
 		<Text class="text-foreground">{props.label}</Text>
 	</Button>
 )
@@ -160,7 +164,7 @@ export const ButtonDangerSecondary = (props: ButtonDangerSecondaryProps): JSX.El
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
-		class={cx(buttonBaseClass, "border border-destructive hover:bg-destructive/20", props.class)}>
+		class={cx(buttonBaseClass, "border border-destructive bg-destructive/10 hover:bg-destructive/20", props.class)}>
 		<Text class="text-destructive">{props.label}</Text>
 	</Button>
 )
@@ -222,7 +226,7 @@ export const ConfirmDialog = (props: ConfirmDialogProps): JSX.Element => {
 					onPress={cancel}
 				/>
 				<View
-					class="w-full max-w-sm gap-4 rounded-(--radius) border border-border bg-popover p-5 shadow-lg"
+					class="w-full max-w-sm gap-4 rounded-(--radius) border border-border bg-popover p-5 shadow-xl"
 					style={{
 						transform: [
 							{ scale: shown.interpolate({ inputRange: [0, 1], outputRange: [0.95, 1] }) },
@@ -263,9 +267,9 @@ export const PickerSlider = (props: PickerSliderProps): JSX.Element => (
 		class="flex-1 flex-row items-center gap-2"
 		trackClass="h-6 flex-1 justify-center px-2 cursor-grab transition duration-150 motion-reduce:transition-none active:cursor-grabbing"
 		indicatorClass="h-1.5 rounded-full bg-muted transition-colors duration-150 hover:bg-foreground/20"
-		indicatorStyle={{ boxShadow: `inset 0 0 0 1px ${token("border")}, inset 0 1px 2px rgba(0, 0, 0, 0.12)` }}
-		rangeClass="rounded-full bg-primary shadow-sm hover:brightness-105"
-		thumbClass="size-5 cursor-grab rounded-full border-2 border-foreground bg-background shadow-sm transition duration-150 hover:scale-110 hover:brightness-105 active:scale-110 active:cursor-grabbing active:brightness-95 data-dragging:scale-110 data-dragging:cursor-grabbing focus-visible:outline-3 focus-visible:outline-ring/50 motion-reduce:transition-none">
+		indicatorStyle={{ boxShadow: `inset 0 0 0 1px ${token("border")}, inset 0 1px 2px rgba(0, 0, 0, 0.2)` }}
+		rangeClass="rounded-full bg-primary shadow-md hover:brightness-105"
+		thumbClass="size-5 cursor-grab rounded-full border-2 border-foreground bg-background shadow-md transition duration-150 hover:scale-110 hover:brightness-105 active:scale-110 active:cursor-grabbing active:brightness-95 data-dragging:scale-110 data-dragging:cursor-grabbing focus-visible:outline-3 focus-visible:outline-ring/50 motion-reduce:transition-none">
 		<Text class="w-8 text-right text-foreground">{props.value()}</Text>
 	</Slider>
 )
@@ -300,7 +304,7 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
 					inputRange: [0, 1],
 					outputRange: [token("muted"), token("primary")],
 				}),
-				boxShadow: "inset 0 1px 3px rgba(0, 0, 0, 0.18)",
+				boxShadow: "inset 0 1px 3px rgba(0, 0, 0, 0.25)",
 			}}
 			thumbClass="size-4 cursor-pointer rounded-full hover:brightness-105"
 			thumbStyle={{
@@ -308,7 +312,7 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
 					inputRange: [0, 1],
 					outputRange: [token("foreground"), token("background")],
 				}),
-				boxShadow: "0 1px 2px rgba(0, 0, 0, 0.25)",
+				boxShadow: "0 1px 3px rgba(0, 0, 0, 0.35)",
 				transform: [{ translateX: travel.interpolate({ inputRange: [0, 1], outputRange: [0, 22] }) }],
 			}}>
 			<Text class="text-foreground">{props.label}</Text>
@@ -339,13 +343,13 @@ export const PickerSelect = <T extends string>(props: PickerSelectProps<T>): JSX
 				<View
 					class="h-10 w-full cursor-pointer flex-row items-center justify-between gap-2 rounded-(--radius) border border-foreground/30 bg-muted px-3 py-2 transition-colors hover:border-foreground/50 active:bg-foreground/20"
 					style={{
-						boxShadow: "0 1px 2px rgba(0, 0, 0, 0.06), inset 0 1px 2px rgba(0, 0, 0, 0.18)",
+						boxShadow: "0 1px 2px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(0, 0, 0, 0.22)",
 					}}>
 					<Text class="text-foreground">{title()}</Text>
 					<View class="mb-0.5 h-2 w-2 rotate-45 border-r-2 border-b-2 border-foreground/60" />
 				</View>
 			}
-			popupClass="rounded-(--radius) border border-foreground/30 bg-popover p-1 shadow-lg"
+			popupClass="rounded-(--radius) border border-foreground/30 bg-popover p-1 shadow-xl"
 			itemClass="cursor-pointer rounded-(--radius) text-foreground transition-colors hover:bg-foreground/10 focus:bg-foreground/10 active:bg-foreground/15 selected:bg-primary selected:text-primary-foreground selected:hover:bg-primary selected:active:bg-primary focus:selected:bg-primary focus:selected:text-primary-foreground"
 			itemStyle={{ cursor: "pointer" }}
 			renderItem={item => (
@@ -387,7 +391,7 @@ export const PickerCheckbox = (props: PickerCheckboxProps): JSX.Element => (
 		indeterminate={props.checked() === "indeterminate"}
 		onChange={({ checked }) => props.onChange(checked)}
 		class="flex-row cursor-pointer items-center gap-3"
-		indicatorClass="size-5 rounded-md border border-foreground/40 bg-background shadow-xs transition-colors duration-150 hover:border-foreground/60 checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary"
+		indicatorClass="size-5 rounded-md border border-foreground/40 bg-background shadow-sm transition-colors duration-150 hover:border-foreground/60 checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary"
 		indicator={<CheckboxMark state={props.checked} />}>
 		<Text class="text-foreground">{props.label}</Text>
 	</Checkbox>
