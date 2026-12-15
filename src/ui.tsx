@@ -256,9 +256,8 @@ export const PickerSelect = <T extends string>(props: PickerSelectProps<T>): JSX
 			}}
 			trigger={
 				<View
-					class="h-10 w-full cursor-pointer flex-row items-center justify-between gap-2 rounded-(--radius) border border-foreground/30 px-3 py-2"
+					class="h-10 w-full cursor-pointer flex-row items-center justify-between gap-2 rounded-(--radius) border border-foreground/30 bg-muted px-3 py-2 transition-colors hover:border-foreground/50 active:bg-foreground/20"
 					style={{
-						backgroundColor: token("muted"),
 						boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.18)",
 					}}>
 					<Text class="text-foreground">{title()}</Text>
@@ -266,7 +265,8 @@ export const PickerSelect = <T extends string>(props: PickerSelectProps<T>): JSX
 				</View>
 			}
 			popupClass="rounded-(--radius) border border-foreground/30 bg-popover p-1"
-			itemClass="cursor-pointer rounded-(--radius) text-foreground transition-colors hover:bg-foreground/10 focus:bg-foreground/10 selected:bg-primary selected:text-primary-foreground selected:hover:bg-primary focus:selected:bg-primary focus:selected:text-primary-foreground"
+			itemClass="cursor-pointer rounded-(--radius) text-foreground transition-colors hover:bg-foreground/10 focus:bg-foreground/10 active:bg-foreground/15 selected:bg-primary selected:text-primary-foreground selected:hover:bg-primary selected:active:bg-primary focus:selected:bg-primary focus:selected:text-primary-foreground"
+			itemStyle={{ cursor: "pointer" }}
 			renderItem={item => (
 				<View class="flex-1 cursor-pointer px-3 py-2">
 					<Text class="cursor-pointer">{item.title}</Text>
