@@ -268,28 +268,75 @@ export interface PickerSliderProps {
 	onChange(value: number): void
 }
 
-/** A slider with its value beside it: a sunken rail, a primary fill, a round thumb. */
-export const PickerSlider = (props: PickerSliderProps): JSX.Element => (
-	<Slider
-		value={props.value()}
-		min={props.min}
-		max={props.max}
-		step={props.step ?? 1}
-		accessibilityLabel={props.label}
-		onChange={({ value }) => {
-			if (typeof value === "number") props.onChange(value)
-		}}
-		class="flex-1 flex-row items-center gap-2"
-		trackClass="h-6 flex-1 justify-center px-2 cursor-grab transition duration-150 motion-reduce:transition-none active:cursor-grabbing"
-		indicatorClass="h-1.5 rounded-full bg-muted transition-colors duration-150 hover:bg-foreground/20"
-		indicatorStyle={{
-			boxShadow: `inset 0 0 0 1px ${token("border")}, inset 0 3px 4px rgba(0, 0, 0, 0.28), inset 0 -2px 3px rgba(255, 255, 255, 0.14)`,
-		}}
-		rangeClass="rounded-full bg-primary shadow-md hover:brightness-105"
-		thumbClass="size-5 cursor-grab rounded-full border-2 border-foreground bg-background shadow-raised transition duration-150 hover:scale-110 hover:brightness-105 active:scale-110 active:cursor-grabbing active:brightness-95 data-dragging:scale-110 data-dragging:cursor-grabbing focus-visible:outline-3 focus-visible:outline-ring/50 motion-reduce:transition-none">
-		<Text class="w-8 text-right text-foreground">{props.value()}</Text>
-	</Slider>
-)
+/** A slider with its value beside it: a sunken rail, a primary fill, a round thumb. Changes animate between steps over 180ms: a pointer jump (a click on the track) goes through a layout animation so the thumb glides to the press without snapping back on release, a key step or programmatic change glides via the displayed value, and rapid changes while dragging snap so the thumb never lags the pointer. */
+export const PickerSlider = (props: PickerSliderProps): JSX.Element => {
+	const display = signal(props.value())
+	let shown = props.value()
+	let lastChange = 0
+	let frame = 0
+	let pointerTarget = Number.NaN
+	let pointerTime = 0
+	const snap = (target: number): void => {
+		cancelAnimationFrame(frame)
+		shown = target
+		display.set(target)
+	}
+	const handleChange = (value: number): void => {
+		const now = Date.now()
+		const isolated = now - lastChange > 120
+		lastChange = now
+		pointerTarget = value
+		pointerTime = now
+		if (isolated && !reduceMotion()) LayoutAnimation.configureNext(LayoutAnimation.create(180, "easeInEaseOut"))
+		props.onChange(value)
+	}
+	effect(() => {
+		const target = props.value()
+		if (target === shown) return
+		// A change our own onChange just reported: the layout animation (for an isolated press) or the drag itself carries the thumb, so the display follows at once.
+		if (target === pointerTarget && Date.now() - pointerTime < 500) {
+			snap(target)
+			return
+		}
+		const now = Date.now()
+		const isolated = now - lastChange > 120
+		lastChange = now
+		if (reduceMotion() || !isolated) snap(target)
+		else {
+			cancelAnimationFrame(frame)
+			const from = shown
+			const start = now
+			const step = (): void => {
+				const k = Math.min(1, (Date.now() - start) / 180)
+				shown = from + (target - from) * (1 - (1 - k) ** 3)
+				display.set(shown)
+				if (k < 1) frame = requestAnimationFrame(step)
+			}
+			frame = requestAnimationFrame(step)
+		}
+	})
+	return (
+		<Slider
+			value={display()}
+			min={props.min}
+			max={props.max}
+			step={props.step ?? 1}
+			accessibilityLabel={props.label}
+			onChange={({ value }) => {
+				if (typeof value === "number") handleChange(value)
+			}}
+			class="flex-1 flex-row items-center gap-2"
+			trackClass="h-6 flex-1 justify-center px-2 cursor-grab transition duration-150 motion-reduce:transition-none active:cursor-grabbing"
+			indicatorClass="h-1.5 rounded-full bg-muted transition-colors duration-150 hover:bg-foreground/20"
+			indicatorStyle={{
+				boxShadow: `inset 0 0 0 1px ${token("border")}, inset 0 3px 4px rgba(0, 0, 0, 0.28), inset 0 -2px 3px rgba(255, 255, 255, 0.14)`,
+			}}
+			rangeClass="rounded-full bg-primary shadow-md hover:brightness-105"
+			thumbClass="size-5 cursor-grab rounded-full border-2 border-foreground bg-background shadow-raised transition duration-150 hover:scale-110 hover:brightness-105 active:scale-110 active:cursor-grabbing active:brightness-95 data-dragging:scale-110 data-dragging:cursor-grabbing focus-visible:outline-3 focus-visible:outline-ring/50 motion-reduce:transition-none">
+			<Text class="w-8 text-right text-foreground">{props.value()}</Text>
+		</Slider>
+	)
+}
 
 export interface DoneSwitchProps {
 	checked(): boolean
