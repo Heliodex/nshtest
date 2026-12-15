@@ -175,7 +175,7 @@ export interface ConfirmDialogProps {
 /** The spring the dialog card settles on: `spring_move`'s family, a touch softer than the switch's so the entrance reads as a fade-pop. */
 const dialogSpring = Object.freeze({ stiffness: 380, damping: 34 })
 
-/** A confirmation drawn in the window's own tree (not a native alert, whose buttons take no styles), so its buttons keep the pointer cursor and hover of the app's other buttons; it fades and pops in as it opens and back out as it closes (staying mounted until the closing spring settles, inert meanwhile), and a press on the backdrop cancels. */
+/** A confirmation drawn in the window's own tree (not a native alert, whose buttons take no styles), so its buttons keep the pointer cursor and hover of the app's other buttons; it springs in as it opens and fades back out as it closes (letting input through at once while it fades, inert meanwhile), and a press on the backdrop cancels. */
 export const ConfirmDialog = (props: ConfirmDialogProps): JSX.Element => {
 	const shown = createAnimatedValue(0)
 	const mounted = signal(props.open())
@@ -189,7 +189,7 @@ export const ConfirmDialog = (props: ConfirmDialogProps): JSX.Element => {
 			mounted.set(false)
 		} else
 			shown
-				.spring(0, dialogSpring)
+				.timing(0, { duration: 150 })
 				.then(({ finished }) => {
 					if (finished && !props.open()) mounted.set(false)
 				})
@@ -212,6 +212,7 @@ export const ConfirmDialog = (props: ConfirmDialogProps): JSX.Element => {
 					right: 0,
 					bottom: 0,
 					opacity: shown.interpolate({ inputRange: [0, 1], outputRange: [0, 1] }),
+					pointerEvents: props.open() ? "auto" : "none",
 				}}>
 				<View
 					class="bg-black/50"
