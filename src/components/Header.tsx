@@ -1,6 +1,7 @@
-import { type JSX, Text, View } from "nsh"
+import { colorScheme, type JSX, setColorScheme, Text, View } from "nsh"
 import { Button } from "nsh/base"
 import { nav } from "../nav"
+import { DoneSwitch } from "../ui"
 
 export interface HeaderProps {
 	title: string
@@ -17,5 +18,12 @@ export const Header = (props: HeaderProps): JSX.Element => (
 			</Button>
 		</If>
 		<Text class="font-semibold text-foreground">{props.title}</Text>
+		<View class="flex-1" />
+		<DoneSwitch
+			checked={() => colorScheme() === "dark"}
+			label="Dark"
+			accessibilityLabel="Dark mode"
+			onChange={checked => setColorScheme(checked ? "dark" : "light")}
+		/>
 	</View>
 )

@@ -270,6 +270,7 @@ export const PickerSlider = (props: PickerSliderProps): JSX.Element => (
 export interface DoneSwitchProps {
 	checked(): boolean
 	label: string
+	accessibilityLabel?: string
 	onChange(checked: boolean): void
 }
 
@@ -287,6 +288,7 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
 	return (
 		<Switch
 			checked={props.checked()}
+			accessibilityLabel={props.accessibilityLabel}
 			onChange={({ checked }) => props.onChange(checked)}
 			class="cursor-pointer flex-row items-center gap-3"
 			trackClass="w-11 cursor-pointer rounded-full border border-foreground/50 p-0.5 hover:border-foreground/70 hover:brightness-105"
