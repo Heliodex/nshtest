@@ -3,5 +3,13 @@
 	"entry": "src/App.tsx",
 	"id": "com.example.nshtest",
 	"version": "1.0.0",
-	"build": 1
+	"build": 1,
+	"tailwind": {
+		"shadow": {
+			"raised": "0 2px 4px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.15)",
+			"pressed": "inset 0 2px 5px rgba(0, 0, 0, 0.32), inset 0 -1px 0 rgba(255, 255, 255, 0.16)",
+			"sunken": "inset 0 2px 4px rgba(0, 0, 0, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.09)",
+			"floating": "0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12)"
+		}
+	}
 }

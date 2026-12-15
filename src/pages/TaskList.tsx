@@ -32,7 +32,8 @@ export function TaskList(): JSX.Element {
 						class="flex-1 rounded-(--radius) border border-foreground/30 px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
 						style={{
 							backgroundColor: token("muted"),
-							boxShadow: "0 1px 2px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(0, 0, 0, 0.22)",
+							boxShadow:
+								"0 1px 2px rgba(0, 0, 0, 0.08), inset 0 2px 4px rgba(0, 0, 0, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.09)",
 						}}
 					/>
 					<ButtonPrimary label="Add" disabled={() => !draft().trim()} onPress={submit} />
@@ -45,7 +46,8 @@ export function TaskList(): JSX.Element {
 					class="rounded-(--radius) border border-foreground/30 px-3 py-2 text-foreground transition-colors hover:border-foreground/50"
 					style={{
 						backgroundColor: token("muted"),
-						boxShadow: "0 1px 2px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(0, 0, 0, 0.22)",
+						boxShadow:
+							"0 1px 2px rgba(0, 0, 0, 0.08), inset 0 2px 4px rgba(0, 0, 0, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.09)",
 					}}
 				/>
 				<View class="flex-row items-center gap-2">
