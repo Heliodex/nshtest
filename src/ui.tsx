@@ -8,7 +8,7 @@ export const cx = (...parts: (string | false | undefined)[]): string => parts.fi
 
 /** The shape every button in the app shares; variants add only their colors. Buttons sit raised (light on top, shadow underneath) and invert to pressed (shadow on top, light below, a step down) while held, flat when disabled. */
 const buttonBaseClass =
-	"cursor-pointer rounded-(--radius) px-4 py-2 shadow-raised transition active:translate-y-px active:opacity-60 active:shadow-pressed disabled:opacity-40 disabled:shadow-none"
+	"cursor-pointer rounded-(--radius) px-4 py-2 shadow-raised transition duration-100 active:translate-y-px active:opacity-60 active:shadow-pressed disabled:opacity-40 disabled:shadow-none"
 
 export interface StatProps {
 	value(): number
@@ -266,7 +266,7 @@ export const PickerSlider = (props: PickerSliderProps): JSX.Element => (
 		trackClass="h-6 flex-1 justify-center px-2 cursor-grab transition duration-150 motion-reduce:transition-none active:cursor-grabbing"
 		indicatorClass="h-1.5 rounded-full bg-muted transition-colors duration-150 hover:bg-foreground/20"
 		indicatorStyle={{
-			boxShadow: `inset 0 0 0 1px ${token("border")}, inset 0 2px 3px rgba(0, 0, 0, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.08)`,
+			boxShadow: `inset 0 0 0 1px ${token("border")}, inset 0 3px 4px rgba(0, 0, 0, 0.28), inset 0 -2px 3px rgba(255, 255, 255, 0.14)`,
 		}}
 		rangeClass="rounded-full bg-primary shadow-md hover:brightness-105"
 		thumbClass="size-5 cursor-grab rounded-full border-2 border-foreground bg-background shadow-raised transition duration-150 hover:scale-110 hover:brightness-105 active:scale-110 active:cursor-grabbing active:brightness-95 data-dragging:scale-110 data-dragging:cursor-grabbing focus-visible:outline-3 focus-visible:outline-ring/50 motion-reduce:transition-none">
@@ -298,21 +298,19 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
 			accessibilityLabel={props.accessibilityLabel}
 			onChange={({ checked }) => props.onChange(checked)}
 			class="cursor-pointer flex-row items-center gap-3"
-			trackClass="w-11 cursor-pointer rounded-full border border-foreground/50 p-0.5 shadow-sunken hover:border-foreground/70 hover:brightness-105"
+			trackClass="w-11 cursor-pointer rounded-full border border-foreground/50 p-0.5 transition-colors hover:border-foreground/80"
 			trackStyle={{
 				backgroundColor: travel.interpolate({
 					inputRange: [0, 1],
 					outputRange: [token("muted"), token("primary")],
 				}),
 			}}
-			thumbClass="size-4 cursor-pointer rounded-full hover:brightness-105"
+			thumbClass="size-4 cursor-pointer rounded-full transition-transform duration-100 hover:scale-110 motion-reduce:transition-none"
 			thumbStyle={{
 				backgroundColor: travel.interpolate({
 					inputRange: [0, 1],
 					outputRange: [token("foreground"), token("background")],
 				}),
-				boxShadow:
-					"0 2px 3px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.15)",
 				transform: [{ translateX: travel.interpolate({ inputRange: [0, 1], outputRange: [0, 22] }) }],
 			}}>
 			<Text class="text-foreground">{props.label}</Text>
@@ -344,7 +342,7 @@ export const PickerSelect = <T extends string>(props: PickerSelectProps<T>): JSX
 					class="h-10 w-full cursor-pointer flex-row items-center justify-between gap-2 rounded-(--radius) border border-foreground/30 bg-muted px-3 py-2 transition-colors hover:border-foreground/50 active:bg-foreground/20"
 					style={{
 						boxShadow:
-							"0 1px 2px rgba(0, 0, 0, 0.08), inset 0 2px 4px rgba(0, 0, 0, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.09)",
+							"0 1px 2px rgba(0, 0, 0, 0.08), inset 0 3px 6px rgba(0, 0, 0, 0.3), inset 0 -2px 3px rgba(255, 255, 255, 0.16)",
 					}}>
 					<Text class="text-foreground">{title()}</Text>
 					<View class="mb-0.5 h-2 w-2 rotate-45 border-r-2 border-b-2 border-foreground/60" />

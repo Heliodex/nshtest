@@ -6,10 +6,10 @@
 	"build": 1,
 	"tailwind": {
 		"shadow": {
-			"raised": "0 2px 4px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.15)",
-			"pressed": "inset 0 2px 5px rgba(0, 0, 0, 0.32), inset 0 -1px 0 rgba(255, 255, 255, 0.16)",
-			"sunken": "inset 0 2px 4px rgba(0, 0, 0, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.09)",
-			"floating": "0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12)"
+			"raised": "0 3px 6px rgba(0, 0, 0, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(0, 0, 0, 0.22)",
+			"pressed": "inset 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 -2px 3px rgba(255, 255, 255, 0.3)",
+			"sunken": "inset 0 3px 6px rgba(0, 0, 0, 0.3), inset 0 -2px 3px rgba(255, 255, 255, 0.16)",
+			"floating": "0 12px 32px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.2)"
 		}
 	}
 }
