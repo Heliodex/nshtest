@@ -175,16 +175,34 @@ export interface ConfirmDialogProps {
 /** The spring the dialog card settles on: `spring_move`'s family, a touch softer than the switch's so the entrance reads as a fade-pop. */
 const dialogSpring = Object.freeze({ stiffness: 380, damping: 34 })
 
-/** A confirmation drawn in the window's own tree (not a native alert, whose buttons take no styles), so its buttons keep the pointer cursor and hover of the app's other buttons; it fades and pops in as it opens, and a press on the backdrop cancels. */
+/** A confirmation drawn in the window's own tree (not a native alert, whose buttons take no styles), so its buttons keep the pointer cursor and hover of the app's other buttons; it fades and pops in as it opens and back out as it closes (staying mounted until the closing spring settles, inert meanwhile), and a press on the backdrop cancels. */
 export const ConfirmDialog = (props: ConfirmDialogProps): JSX.Element => {
 	const shown = createAnimatedValue(0)
+	const mounted = signal(props.open())
 	effect(() => {
-		const open = props.open()
-		if (reduceMotion()) shown.set(open ? 1 : 0)
-		else shown.spring(open ? 1 : 0, dialogSpring).catch(() => undefined)
+		if (props.open()) {
+			mounted.set(true)
+			if (reduceMotion()) shown.set(1)
+			else shown.spring(1, dialogSpring).catch(() => undefined)
+		} else if (reduceMotion()) {
+			shown.set(0)
+			mounted.set(false)
+		} else
+			shown
+				.spring(0, dialogSpring)
+				.then(({ finished }) => {
+					if (finished && !props.open()) mounted.set(false)
+				})
+				.catch(() => undefined)
 	})
+	const confirm = (): void => {
+		if (props.open()) props.onConfirm()
+	}
+	const cancel = (): void => {
+		if (props.open()) props.onCancel()
+	}
 	return (
-		<If when={props.open()}>
+		<If when={mounted()}>
 			<View
 				class="items-center justify-center p-4"
 				style={{
@@ -198,7 +216,7 @@ export const ConfirmDialog = (props: ConfirmDialogProps): JSX.Element => {
 				<View
 					class="bg-black/50"
 					style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
-					onPress={props.onCancel}
+					onPress={cancel}
 				/>
 				<View
 					class="w-full max-w-sm gap-4 rounded-(--radius) border border-border bg-popover p-5"
@@ -210,8 +228,8 @@ export const ConfirmDialog = (props: ConfirmDialogProps): JSX.Element => {
 					}}>
 					<Text class="text-base font-semibold text-foreground">{props.title}</Text>
 					<View class="flex-row justify-end gap-2">
-						<ButtonSecondary label={props.cancelLabel} onPress={props.onCancel} />
-						<ButtonDangerPrimary label={props.confirmLabel} onPress={props.onConfirm} />
+						<ButtonSecondary label={props.cancelLabel} onPress={cancel} />
+						<ButtonDangerPrimary label={props.confirmLabel} onPress={confirm} />
 					</View>
 				</View>
 			</View>
