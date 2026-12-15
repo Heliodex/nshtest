@@ -6,9 +6,15 @@ import { Button, Checkbox, Select, Slider, Switch } from "nsh/base"
 /** Joins class-name parts, dropping the falsy ones a condition left behind. */
 export const cx = (...parts: (string | false | undefined)[]): string => parts.filter(Boolean).join(" ")
 
-/** The shape every button in the app shares; variants add only their colors. Buttons sit raised (light on top, shadow underneath) and invert to pressed (shadow on top, light below, a step down) while held, flat when disabled. */
+/** The shape every button in the app shares; variants add only their colors and bevel. Buttons sit raised (light on top, shadow underneath) and invert to pressed (shadow on top, soft light below, a step down) while held, flat when disabled. */
 const buttonBaseClass =
-	"cursor-pointer rounded-(--radius) px-4 py-2 shadow-raised transition duration-100 active:translate-y-px active:opacity-60 active:shadow-pressed disabled:opacity-40 disabled:shadow-none"
+	"cursor-pointer rounded-(--radius) px-4 py-2 transition duration-100 active:translate-y-px disabled:opacity-40 disabled:shadow-none"
+
+/** The bevel's shadows for a plain button. */
+const raisedShadow = "shadow-raised active:shadow-pressed"
+
+/** The bevel's shadows for the danger secondary: its light is red-tinted instead of white, so its edges glow red rather than catch white light. */
+const dangerShadow = "shadow-raised-danger active:shadow-pressed-danger"
 
 export interface StatProps {
 	value(): number
@@ -109,6 +115,7 @@ export const ButtonPrimary = (props: ButtonPrimaryProps): JSX.Element => (
 		onPress={props.onPress}
 		class={cx(
 			buttonBaseClass,
+			raisedShadow,
 			"bg-primary hover:bg-primary/90 dark:bg-[#404040] dark:hover:bg-[#525252]",
 			props.class,
 		)}>
@@ -128,7 +135,12 @@ export const ButtonSecondary = (props: ButtonSecondaryProps): JSX.Element => (
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
-		class={cx(buttonBaseClass, "border border-foreground/25 bg-muted hover:bg-foreground/10", props.class)}>
+		class={cx(
+			buttonBaseClass,
+			raisedShadow,
+			"border border-foreground/25 bg-muted hover:bg-foreground/10",
+			props.class,
+		)}>
 		<Text class="text-foreground">{props.label}</Text>
 	</Button>
 )
@@ -145,7 +157,7 @@ export const ButtonDangerPrimary = (props: ButtonDangerPrimaryProps): JSX.Elemen
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
-		class={cx(buttonBaseClass, "bg-destructive hover:bg-destructive/90", props.class)}>
+		class={cx(buttonBaseClass, raisedShadow, "bg-destructive hover:bg-destructive/90", props.class)}>
 		<Text class="text-white">{props.label}</Text>
 	</Button>
 )
@@ -162,7 +174,12 @@ export const ButtonDangerSecondary = (props: ButtonDangerSecondaryProps): JSX.El
 	<Button
 		disabled={props.disabled ? props.disabled() : undefined}
 		onPress={props.onPress}
-		class={cx(buttonBaseClass, "border border-destructive bg-destructive/10 hover:bg-destructive/20", props.class)}>
+		class={cx(
+			buttonBaseClass,
+			dangerShadow,
+			"border border-destructive bg-destructive/10 hover:bg-destructive/20",
+			props.class,
+		)}>
 		<Text class="text-destructive">{props.label}</Text>
 	</Button>
 )
@@ -305,7 +322,7 @@ export const DoneSwitch = (props: DoneSwitchProps): JSX.Element => {
 					outputRange: [token("muted"), token("primary")],
 				}),
 			}}
-			thumbClass="size-4 cursor-pointer rounded-full transition-transform duration-100 hover:scale-110 motion-reduce:transition-none"
+			thumbClass="size-4 cursor-pointer rounded-full transition duration-100 hover:outline-2 hover:outline-ring/70 motion-reduce:transition-none"
 			thumbStyle={{
 				backgroundColor: travel.interpolate({
 					inputRange: [0, 1],
